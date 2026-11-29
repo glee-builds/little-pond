@@ -1,0 +1,32 @@
+/* Sound Hunt (src/games/sound-hunt.js): a big picture, and 2 or 3 letters to choose from. */
+
+.sh-picture {
+  align-self: center;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--water);
+  border-radius: 32px;
+  background: var(--surface);
+  font-size: 104px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sh-letters .choice {
+  min-height: 112px;
+}
+
+.sh-letter {
+  color: var(--words-ink);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The letter whose sound is playing: a gold ring (not color alone: it also lifts). */
+.sh-hearing {
+  border-color: var(--star);
+  transform: translateY(-4px);
+}

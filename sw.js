@@ -64,6 +64,8 @@ const FILES = [
   'src/games/slide.js',
   'src/games/sort.css',
   'src/games/sort.js',
+  'src/games/sound-hunt.css',
+  'src/games/sound-hunt.js',
   'data/words.json',
   'assets/apple-touch-icon.png',
   'assets/duck.svg',

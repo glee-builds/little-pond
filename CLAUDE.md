@@ -37,7 +37,7 @@ Kids' app rules in `../CLAUDE.md` apply. This project adds:
 
 - Tap targets at least 64px; things to drag at least 56px.
 - Every drag also works as two taps.
-- No text the player must read. No system keyboard, no number pad.
+- No text the player must read, except letters in the sound games (Slide, Sound Hunt), where the letters are what is being learned. No system keyboard, no number pad.
 - Numerals sit beside objects; they don't replace them.
 - A miss gets a gentle wiggle and the spoken line again. Never a buzzer or a lost reward.
 - Sound never starts before the first touch.
@@ -55,7 +55,7 @@ src/app.js          screens, starting games, stickers, the grown-up page
 src/scene.js        the pieces games are made of: ducklings, answer cards,
                     tap-to-count, drag-or-tap, the bank, playRounds
 src/games/          one .js file per game or part, with its .css beside it
-src/games/index.js  the list of games (the 6 in NAMES)
+src/games/index.js  the list of games (the 7 in NAMES)
 src/mix.js          makes one game from the rounds of its parts
 src/sounds.js       recording and playing letter sounds; the word list
 src/sounds.css      the "Record sounds" part of the grown-up page

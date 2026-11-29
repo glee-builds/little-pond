@@ -16,4 +16,5 @@ export const NAMES = [
   'share-sort',
   'shapes-patterns',
   'slide',
+  'sound-hunt',
 ];

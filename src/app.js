@@ -440,6 +440,26 @@ async function startGame(name) {
 
 // A page with the last 4 weeks, which games get played and at what level,
 // and a way to start over. Everything shown is read from this phone only.
+/**
+ * Who wrote and drew Story Time's books. They are real picture books with
+ * an open license (Book Dash and African Storybook), which asks for this
+ * credit. Plain text: the app has no links out.
+ */
+function bookCredits() {
+  const box = make('details', 'gu-credits');
+  const list = make('ul', 'gu-credit-list');
+  box.append(make('summary', '', 'Who wrote and drew them'), list);
+  fetch('data/stories.json').then((response) => response.json()).then((books) => {
+    box.querySelector('summary').textContent = `Who wrote and drew them (${books.length} books)`;
+    for (const { title, credit } of books) {
+      const row = make('li', '');
+      row.append(make('strong', '', title), document.createTextNode(` · ${credit}`));
+      list.append(row);
+    }
+  }, () => list.append(make('li', '', 'The list could not be loaded.')));
+  return box;
+}
+
 function drawGrownUps() {
   const area = document.getElementById('game-grown-ups');
   area.replaceChildren();
@@ -488,6 +508,7 @@ function drawGrownUps() {
   area.append(list);
 
   area.append(make('h2', 'gu-heading', 'Reading voice'), voiceSection());
+  area.append(make('h2', 'gu-heading', 'Story Time books'), bookCredits());
 
   // Start over: asks first, since it can't be undone.
   const ask = make('div', 'gu-confirm');

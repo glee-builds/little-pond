@@ -1,4 +1,4 @@
-/* Story Time (src/games/story-time.js): a book read aloud, then pictures to put in order. */
+/* Story Time (src/games/story-time.js): a picture book read aloud, then its pictures to put in order and choose from. */
 
 /* A page: a big picture, with the words under it for a grown-up. */
 .st-page {
@@ -14,19 +14,22 @@
   background: var(--surface);
 }
 
+/* The book's own picture: as big as fits, never cut off. */
 .st-scene {
-  font-size: 5.5rem;
-  line-height: 1.1;
-  text-align: center;
-  letter-spacing: 0.05em;
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--white);
 }
 
 .st-text {
   margin: 0;
   color: var(--text);
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: center;
 }
 
@@ -57,23 +60,47 @@
   margin-block: auto;
 }
 
-.st-cards .choice {
-  min-height: 140px;
-}
-
-.st-cards-4 {
+.st-cards {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.st-cards .choice {
+  min-height: 140px;
+  padding: 6px;
+}
+
+/* An odd card out sits in the middle of the last row. */
+.st-cards .choice:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 6px);
+}
+
 .st-pic {
-  max-width: 100%;
-  font-size: 2.6rem;
-  line-height: 1.15;
-  text-align: center;
-  overflow-wrap: anywhere;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--white);
+  pointer-events: none;
 }
 
 /* A picture already put in its place: it keeps its number, and can't be tapped again. */
 .st-placed {
   border-color: var(--stories);
+}
+
+/* A book has up to 12 pages: smaller page dots, so they all fit beside the speaker. */
+.st-reading .dots {
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.st-reading .dot {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  font-size: 0.6rem;
 }

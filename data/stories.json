@@ -97,19 +97,19 @@
         ]
       },
       {
-        "ask": "How did Puppy feel when the ball was gone?",
+        "ask": "Where was the ball?",
         "right": {
-          "picture": "😢",
-          "word": "Sad"
+          "picture": "🛏️",
+          "word": "Under the bed"
         },
         "wrong": [
           {
-            "picture": "😊",
-            "word": "Happy"
+            "picture": "🌳",
+            "word": "In a tree"
           },
           {
-            "picture": "😴",
-            "word": "Sleepy"
+            "picture": "🛁",
+            "word": "In the bath"
           }
         ]
       }
@@ -445,19 +445,19 @@
         ]
       },
       {
-        "ask": "How did Duck feel to see Turtle?",
+        "ask": "What did Duck give Turtle?",
         "right": {
-          "picture": "😊",
-          "word": "Happy"
+          "picture": "🤗",
+          "word": "A big hug"
         },
         "wrong": [
           {
-            "picture": "😠",
-            "word": "Angry"
+            "picture": "🍪",
+            "word": "A cookie"
           },
           {
-            "picture": "😴",
-            "word": "Sleepy"
+            "picture": "🎩",
+            "word": "A hat"
           }
         ]
       }
@@ -851,19 +851,19 @@
         ]
       },
       {
-        "ask": "How did Fox feel in the dark?",
+        "ask": "Who gave Fox a big hug at home?",
         "right": {
-          "picture": "😨",
-          "word": "Scared"
+          "picture": "🦊",
+          "word": "Mama Fox"
         },
         "wrong": [
           {
-            "picture": "😄",
-            "word": "Silly"
+            "picture": "🐻",
+            "word": "Bear"
           },
           {
-            "picture": "😴",
-            "word": "Sleepy"
+            "picture": "🦉",
+            "word": "Owl"
           }
         ]
       }
@@ -1083,19 +1083,19 @@
         ]
       },
       {
-        "ask": "How did Puppy feel about bath time at first?",
+        "ask": "What did Puppy play in all day?",
         "right": {
-          "picture": "😠",
-          "word": "Angry"
+          "picture": "🟫",
+          "word": "Dirt"
         },
         "wrong": [
           {
-            "picture": "😊",
-            "word": "Happy"
+            "picture": "❄️",
+            "word": "Snow"
           },
           {
-            "picture": "😴",
-            "word": "Sleepy"
+            "picture": "🌊",
+            "word": "The sea"
           }
         ]
       }
@@ -1257,19 +1257,19 @@
         ]
       },
       {
-        "ask": "How did Koala feel at the end?",
+        "ask": "What did Koala do at the end?",
         "right": {
           "picture": "😴",
-          "word": "Sleepy"
+          "word": "Fell asleep"
         },
         "wrong": [
           {
-            "picture": "😠",
-            "word": "Angry"
+            "picture": "⚽",
+            "word": "Played ball"
           },
           {
-            "picture": "😨",
-            "word": "Scared"
+            "picture": "🍪",
+            "word": "Ate a cookie"
           }
         ]
       }
@@ -1315,19 +1315,19 @@
         ]
       },
       {
-        "ask": "How did Bear feel when the fish landed?",
+        "ask": "Where did the fish land?",
         "right": {
-          "picture": "😮",
-          "word": "Surprised"
+          "picture": "🐻",
+          "word": "In Bear's lap"
         },
         "wrong": [
           {
-            "picture": "😢",
-            "word": "Sad"
+            "picture": "🌳",
+            "word": "In a tree"
           },
           {
-            "picture": "😴",
-            "word": "Sleepy"
+            "picture": "🚗",
+            "word": "In a car"
           }
         ]
       }
@@ -1823,7 +1823,7 @@
         "ask": "How did Crab feel at the start?",
         "right": {
           "picture": "😠",
-          "word": "Angry"
+          "word": "Grumpy"
         },
         "wrong": [
           {
@@ -1895,19 +1895,19 @@
         ]
       },
       {
-        "ask": "How did Little Lion feel at the end?",
+        "ask": "What did everyone do at the end?",
         "right": {
-          "picture": "🤩",
-          "word": "Proud"
+          "picture": "👏",
+          "word": "Clapped"
         },
         "wrong": [
           {
-            "picture": "😢",
-            "word": "Sad"
+            "picture": "😴",
+            "word": "Slept"
           },
           {
-            "picture": "😨",
-            "word": "Scared"
+            "picture": "🏊",
+            "word": "Swam"
           }
         ]
       }
@@ -2939,19 +2939,19 @@
         ]
       },
       {
-        "ask": "Why did Bear run inside?",
+        "ask": "Where did Bear run at the end?",
         "right": {
-          "picture": "🌧️",
-          "word": "Rain was coming"
+          "picture": "🏠",
+          "word": "Inside"
         },
         "wrong": [
           {
-            "picture": "🌙",
-            "word": "It was bedtime"
+            "picture": "🌳",
+            "word": "Up a tree"
           },
           {
-            "picture": "🐝",
-            "word": "A bee came"
+            "picture": "🌊",
+            "word": "Into the sea"
           }
         ]
       }
@@ -3331,7 +3331,7 @@
         "ask": "What did Parrot like to do?",
         "right": {
           "picture": "🔁",
-          "word": "Copy what others said"
+          "word": "Copy what everyone said"
         },
         "wrong": [
           {
@@ -3519,19 +3519,19 @@
         ]
       },
       {
-        "ask": "How did Goat feel at the top?",
+        "ask": "What could Goat see from the top?",
         "right": {
-          "picture": "🤩",
-          "word": "Proud"
+          "picture": "🌍",
+          "word": "The whole world"
         },
         "wrong": [
           {
-            "picture": "😢",
-            "word": "Sad"
+            "picture": "🍕",
+            "word": "A pizza"
           },
           {
-            "picture": "😠",
-            "word": "Angry"
+            "picture": "🧦",
+            "word": "A sock"
           }
         ]
       }

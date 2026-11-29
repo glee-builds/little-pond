@@ -41,6 +41,26 @@ export const names = ({ word, also = [] }) => [word, ...also];
 // play at any moment, which an <audio> tag can't
 // do on an iPhone.
 let context = null;
+// iPhones mute a page's sounds when the ring switch is on silent. Safari 17
+// and later let a page say it plays media, as a video does, so its sounds
+// play on silent too. Older Safari has no audioSession and skips this.
+// Before Safari 17, a page's own <audio> playing does the same: so from the
+// first touch, a tenth of a second of silence plays on a loop while the app
+// is showing.
+if (typeof navigator !== 'undefined' && navigator.audioSession) {
+  try { navigator.audioSession.type = 'playback'; } catch { /* not allowed here */ }
+} else if (typeof document !== 'undefined' && typeof Audio === 'function') {
+  const SILENCE = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  let quiet = null;
+  const keep = () => {
+    if (document.hidden) return quiet?.pause();
+    quiet ??= Object.assign(new Audio(SILENCE), { loop: true });
+    quiet.setAttribute('x-webkit-airplay', 'deny');
+    quiet.play().catch(() => {});
+  };
+  for (const type of ['pointerup', 'touchend', 'click']) document.addEventListener(type, () => { if (!quiet || quiet.paused) keep(); }, true);
+  document.addEventListener('visibilitychange', () => { if (quiet) keep(); });
+}
 export const audio = () => (context ??= new (window.AudioContext ?? window.webkitAudioContext)());
 
 if (typeof document !== 'undefined') {

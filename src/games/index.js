@@ -18,4 +18,6 @@ export const NAMES = [
   'slide',
   'sound-hunt',
   'build-a-word',
+  'hear-the-word',
+  'word-to-picture',
 ];

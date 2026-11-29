@@ -1,0 +1,18 @@
+/* Hear the Word (src/games/hear-the-word.js): three written words, one under the other. */
+
+.htw-cards {
+  grid-template-columns: 1fr;
+  margin-block: auto;
+}
+
+.htw-cards .choice {
+  min-height: 96px;
+}
+
+.htw-word {
+  color: var(--words-ink);
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}

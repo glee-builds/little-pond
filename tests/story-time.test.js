@@ -4,40 +4,37 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { generate, check, verify, bookFor, meta, PAGES } from '../src/games/story-time.js';
+import { existsSync } from 'node:fs';
+import { generate, check, verify, bookFor, meta, MIN_PAGES } from '../src/games/story-time.js';
 import { seedFor } from '../src/seed.js';
 import { everyDay, assertValid } from './helpers.js';
 import { FRESH_DAYS } from './fresh.test.js';
 
 const BOOKS = JSON.parse(readFileSync(new URL('../data/stories.json', import.meta.url), 'utf8'));
 
-test('every book is well formed: 4 pages with different pictures, 2 questions with 3 different answers', () => {
+test('every book is well formed: its own pictures, a credit, and 2 questions answered by 3 of its pictures', () => {
   assert.equal(new Set(BOOKS.map(({ id }) => id)).size, BOOKS.length, 'a book id comes twice');
-  for (const { id, title, pages, questions } of BOOKS) {
+  for (const { id, title, credit, pages, questions } of BOOKS) {
     assert.ok(title, `${id}: no title`);
-    assert.equal(pages.length, PAGES, `${id}: pages`);
-    assert.equal(new Set(pages.map(({ picture }) => picture)).size, PAGES, `${id}: two pages look the same`);
-    for (const { picture, text } of pages) assert.ok(picture && text && text.length < 90, `${id}: a page is empty or too long`);
+    assert.match(credit ?? '', /CC BY/, `${id}: no credit with its license`);
+    assert.ok(pages.length >= MIN_PAGES, `${id}: only ${pages.length} pages`);
+    assert.equal(new Set(pages.map(({ picture }) => picture)).size, pages.length, `${id}: two pages share a picture`);
+    for (const { picture, text } of pages) {
+      assert.ok(picture.startsWith(`assets/books/${id}/`), `${id}: ${picture} is not in its book's folder`);
+      assert.ok(existsSync(new URL(`../${picture}`, import.meta.url)), `${id}: ${picture} is missing`);
+      assert.equal(typeof text, 'string', `${id}: a page has no words (use "" for a page with none)`);
+      assert.ok(text.split(/\s+/).length <= 50, `${id}: a page is too long to listen to`);
+    }
     assert.equal(questions.length, 2, `${id}: questions`);
-    for (const { ask, right, wrong } of questions) {
+    for (const { ask, say, right, wrong } of questions) {
       assert.match(ask, /\?$/, `${id}: "${ask}" is not a question`);
+      assert.ok(say && !/[.!?]$/.test(say), `${id}: "${ask}" needs its answer in words, with no full stop (one is added)`);
       const all = [right, ...wrong];
       assert.equal(all.length, 3, `${id}: ${ask}`);
-      assert.equal(new Set(all.map(({ picture }) => picture)).size, 3, `${id}: ${ask}: two answers look the same`);
-      assert.equal(new Set(all.map(({ word }) => word)).size, 3, `${id}: ${ask}: two answers say the same`);
-    }
-  }
-});
-
-test('the words never name or describe a real person: only the story\'s animals', () => {
-  for (const { id, pages } of BOOKS) for (const { text } of pages) assert.doesNotMatch(text, /\b(he|him|his|she|her)\b/i, id);
-});
-
-test('every answer comes straight from the story: a feeling asked about is a word in the book', () => {
-  for (const { id, pages, questions } of BOOKS) {
-    const text = pages.map((page) => page.text).join(' ').toLowerCase();
-    for (const { ask, right } of questions) {
-      if (/\bfeel\b/.test(ask)) assert.ok(text.includes(right.word.toLowerCase()), `${id}: "${ask}" - the book never says "${right.word}"`);
+      assert.equal(new Set(all).size, 3, `${id}: ${ask}: a page comes twice`);
+      for (const page of all) assert.ok(Number.isInteger(page) && pages[page], `${id}: ${ask}: no page ${page}`);
+      for (const page of all) assert.ok(!pages[page].repeat, `${id}: ${ask}: page ${page} repeats another page's picture`);
+      assert.ok(pages[right].text, `${id}: ${ask}: the right page has no words`);
     }
   }
 });
@@ -62,7 +59,7 @@ test(`there are enough books that none comes back within ${FRESH_DAYS} days (the
   assert.ok(BOOKS.length >= FRESH_DAYS, `${BOOKS.length} books`);
 });
 
-test('levels: which came first of 3, then 3 in order, then all 4 in order', () => {
+test('levels: which came first of 3, then 3 in order, then 4 in order, from different parts of the book', () => {
   const first = (level) => generate(seedFor('2026-11-29', 'story-time'), level, BOOKS, 7).rounds[0];
   assert.equal(first(1).kind, 'first');
   assert.equal(first(1).cards.length, 3);
@@ -70,17 +67,22 @@ test('levels: which came first of 3, then 3 in order, then all 4 in order', () =
   assert.equal(first(2).kind, 'order');
   assert.equal(first(2).cards.length, 3);
   assert.equal(first(3).cards.length, 4);
+  // One picture from each part: no two pictures from the same stretch of the book.
+  for (const level of [1, 2, 3]) {
+    const pages = first(level).cards.map(({ page }) => page).sort((a, b) => a - b);
+    assert.ok(pages.every((page, i) => i === 0 || page > pages[i - 1]), `level ${level}`);
+  }
 });
 
-test('check: the first page, the story order, the right word', () => {
+test('check: the first page, the story order, the right picture', () => {
   const cards = [{ page: 2 }, { page: 0 }, { page: 3 }];
   assert.equal(check({ kind: 'first', cards }, 0), true);
   assert.equal(check({ kind: 'first', cards }, 2), false);
   assert.equal(check({ kind: 'order', cards }, [0, 2, 3]), true);
   assert.equal(check({ kind: 'order', cards }, [0, 3]), false);
   assert.equal(check({ kind: 'order', cards }, [2, 0, 3]), false);
-  assert.equal(check({ kind: 'question', word: 'Cat' }, 'Cat'), true);
-  assert.equal(check({ kind: 'question', word: 'Cat' }, 'Cow'), false);
+  assert.equal(check({ kind: 'question', right: 5 }, 5), true);
+  assert.equal(check({ kind: 'question', right: 5 }, 2), false);
 });
 
 test('a broken puzzle is caught', () => {

@@ -20,6 +20,11 @@ const CACHE = PREFIX + 'v1';
 // out of date: it is played from the cache without asking the internet.
 const CLIPS = PREFIX + 'heart';
 const CLIP_FOLDER = 'audio/heart/';
+// Story Time's book pictures (assets/books/) live in their own cache too,
+// saved as they are first shown (Story Time also fetches the next few
+// days' books ahead). A picture never changes, so it is used from the cache.
+const BOOKS = PREFIX + 'books';
+const BOOK_FOLDER = 'assets/books/';
 
 // Every file the app needs, relative to this file. './' is the app itself.
 const FILES = [
@@ -145,7 +150,7 @@ async function saveClips() {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== CLIPS).map((name) => caches.delete(name))))
+      .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== CLIPS && name !== BOOKS).map((name) => caches.delete(name))))
       .then(() => self.clients.claim()),
   );
 });
@@ -168,9 +173,9 @@ async function newestOrSaved(request) {
   }
 }
 
-/** A clip: the saved copy if there is one; otherwise fetch it and save it. */
-async function savedOrNew(request) {
-  const cache = await caches.open(CLIPS);
+/** A clip or a book picture: the saved copy if there is one; otherwise fetch it and save it. */
+async function savedOrNew(request, name) {
+  const cache = await caches.open(name);
   const saved = await cache.match(request);
   if (saved) return saved;
   const response = await fetch(request);
@@ -182,5 +187,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   // Only this app's own files. (The app makes no other requests anyway.)
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(new URL(request.url).pathname.includes(`/${CLIP_FOLDER}`) && request.url.endsWith('.mp3') ? savedOrNew(request) : newestOrSaved(request));
+  const path = new URL(request.url).pathname;
+  if (path.includes(`/${CLIP_FOLDER}`) && path.endsWith('.mp3')) event.respondWith(savedOrNew(request, CLIPS));
+  else if (path.includes(`/${BOOK_FOLDER}`)) event.respondWith(savedOrNew(request, BOOKS));
+  else event.respondWith(newestOrSaved(request));
 });

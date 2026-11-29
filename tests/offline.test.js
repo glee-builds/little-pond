@@ -41,5 +41,5 @@ test('the list has no file twice, and includes the app itself', () => {
 test('sw.js deletes only old caches with its own prefix', () => {
   assert.match(sw, /const PREFIX = 'little-pond-';/);
   assert.match(sw, /const CACHE = PREFIX \+ 'v1';/);
-  assert.ok(sw.includes('names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== CLIPS)'), 'the activate filter must check the prefix');
+  assert.ok(sw.includes('names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== CLIPS && name !== BOOKS)'), 'the activate filter must check the prefix and keep the clips and books');
 });

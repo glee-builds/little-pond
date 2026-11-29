@@ -422,6 +422,26 @@ button {
   font-size: 1.1rem;
 }
 
+/* Story Time's book credits: folded away until a grown-up opens them. */
+.gu-credits summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gu-credit-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.gu-credit-list li {
+  margin-bottom: 6px;
+}
+
 /* 4 rows of 7 days, with weekday letters on top. */
 .gu-weeks {
   display: grid;

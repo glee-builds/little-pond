@@ -47,7 +47,8 @@ test('every sentence in tools/clips/sentences.json has a clip, and every clip is
 test('Heart has every story page, number, sticker gift, and app line', () => {
   const missing = (line) => !clipsFor(line, INDEX);
   const lines = [
-    ...read('data/stories.json').flatMap((book) => book.pages.flatMap(({ text }, i) => (i === 0 ? [text, `${book.title}. ${text}`] : [text]))),
+    // A page with no words (a picture-only page) is not said at all.
+    ...read('data/stories.json').flatMap((book) => book.pages.flatMap(({ text }, i) => (i === 0 ? [text, `${book.title}. ${text}`.trim()] : [text]))).filter(Boolean),
     ...Array.from({ length: 20 }, (_, n) => String(n + 1)),
     ...['new', 'shiny', 'rainbow'].flatMap((tier) => STICKERS.map((sticker) => `A ${tier} sticker: ${sticker.name}!`)),
     'All done for today! Great work.', 'You did it!',

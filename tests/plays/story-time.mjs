@@ -12,15 +12,15 @@ const tap = (value) => `[...G.querySelectorAll('.choice')].find((card) => card.g
 
 export const right = `{
   const round = G.round;
-  if (round.kind === 'question') ${tap('round.word')}
+  if (round.kind === 'question') ${tap('round.right')}
   else if (round.kind === 'first') ${tap(`${order}[0]`)}
   else for (const page of ${order}) ${tap('page')}
 }`;
 
-// A wrong answer: another picture or word, or the last picture first.
+// A wrong answer: another picture, or the last picture first.
 export const wrong = `{
   const round = G.round;
-  if (round.kind === 'question') ${tap('round.choices.find(({ word }) => word !== round.word).word')}
+  if (round.kind === 'question') ${tap('round.choices.find(({ page }) => page !== round.right).page')}
   else ${tap(`${order}.at(-1)`)}
 }`;
 

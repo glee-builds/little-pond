@@ -29,6 +29,12 @@ let words = null;
 export const loadWords = () => (words ??= fetch('data/words.json').then((response) => response.json())
   .catch((error) => { words = null; throw error; }));
 
+// data/long-words.json: four- and five-letter words that can be read sound
+// by sound (no sh, th, or silent e), each with a picture: { word, picture }.
+let longWords = null;
+export const loadLongWords = () => (longWords ??= fetch('data/long-words.json').then((response) => response.json())
+  .catch((error) => { longWords = null; throw error; }));
+
 /** Every name a picture might be called: its word first. */
 export const names = ({ word, also = [] }) => [word, ...also];
 

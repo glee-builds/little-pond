@@ -11,7 +11,7 @@ import { make, button, plural } from './ui.js';
 import { PAGES, STICKERS, nextSticker } from './stickers.js';
 import { todaysSet } from './today.js';
 import { NAMES } from './games/index.js';
-import { speak, unlockVoice, voiceMissing } from './voice.js';
+import { speak, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice } from './voice.js';
 import { recordSection } from './sounds.js';
 
 const today = dateKey();
@@ -505,6 +505,8 @@ function drawGrownUps() {
   }
   area.append(list);
 
+  area.append(make('h2', 'gu-heading', 'Reading voice'), voiceSection());
+
   // Record sounds: the letter sounds the sound games play (src/sounds.js).
   // Its styles are src/sounds.css, one folder up from the games' styles.
   loadStyles('../sounds').catch(console.error);
@@ -525,6 +527,52 @@ function drawGrownUps() {
     }),
   );
   area.append(startOver, ask);
+}
+
+// Reading voice: which of the device's own voices reads the games aloud,
+// a button to hear it, and how to get a more natural one. Apple's better
+// voices are free but must be downloaded once in Settings.
+const TRY_LINE = 'Hi! Put 3 ducklings on each pad.';
+const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then close Little Pond and open it again; it picks the new voice by itself.';
+
+function voiceSection() {
+  const box = make('div', 'gu-voice');
+  const now = make('p', 'gu-voice-now', 'Looking for voices…');
+  const tryIt = button('plain-button gu-voice-try', '🔊 Try the voice', () => speak(TRY_LINE));
+  const steps = make('p', 'gu-voice-steps', VOICE_STEPS);
+  const pick = make('select', 'gu-voice-pick');
+  pick.setAttribute('aria-label', 'Choose a voice');
+  pick.hidden = true;
+  box.append(now, tryIt, pick, steps);
+
+  const show = (voices) => {
+    const voice = pickVoice(voices, chosenVoice());
+    if (!voice) {
+      now.textContent = 'This device has no English voice, so the games are silent.';
+      return;
+    }
+    const better = isBetter(voice);
+    now.replaceChildren(make('strong', '', voice.name), document.createTextNode(better
+      ? ' · a natural voice ✓'
+      : ' · a basic voice. A better one is free to download (below).'));
+    steps.hidden = better;
+  };
+
+  deviceVoices().then((voices) => {
+    show(voices);
+    const good = goodVoices(voices);
+    if (good.length < 2) return;
+    pick.append(new Option('Best voice on this device', ''));
+    for (const voice of good) pick.append(new Option(`${voice.name}${isBetter(voice) ? ' ★' : ''}`, voice.voiceURI));
+    pick.value = chosenVoice() ?? '';
+    pick.hidden = false;
+    pick.addEventListener('change', () => {
+      chooseVoice(pick.value || null);
+      show(voices);
+      speak(TRY_LINE);
+    });
+  });
+  return box;
 }
 
 // The grown-up page opens when its button is held for 2 seconds, so a

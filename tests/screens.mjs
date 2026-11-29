@@ -309,6 +309,50 @@ try {
   await checkScreen('Sticker book', '#stickers', { ready: 'document.querySelectorAll(".sb-cover").length === 32' });
   await checkScreen('Grown-up page', '#grown-ups', { ready: 'document.querySelectorAll(".gu-day").length === 28 && document.querySelectorAll(".gu-game").length > 0 && document.querySelectorAll(".rec-letter").length === 26' });
 
+  // Reading voice with a pretend iPad voice list: every voice listed, ▶ tries one voice, Use chooses it.
+  {
+    const { identifier } = await page('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+      const voices = [
+        { name: 'Samantha', lang: 'en-US', localService: true, voiceURI: 'com.apple.voice.compact.en-US.Samantha', default: true },
+        { name: 'Ava (Premium)', lang: 'en-US', localService: true, voiceURI: 'com.apple.voice.premium.en-US.Ava' },
+        { name: 'Daniel', lang: 'en-GB', localService: true, voiceURI: 'com.apple.voice.compact.en-GB.Daniel' },
+        { name: 'Fred', lang: 'en-US', localService: true, voiceURI: 'com.apple.speech.synthesis.voice.Fred' },
+        { name: 'Online English', lang: 'en-US', localService: false, voiceURI: 'online' },
+        { name: 'Thomas', lang: 'fr-FR', localService: true, voiceURI: 'com.apple.voice.compact.fr-FR.Thomas' },
+      ];
+      window.__spoken = [];
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      const synth = { speaking: false, pending: false, getVoices: () => voices, cancel() {}, addEventListener() {},
+        speak(u) { window.__spoken.push(u.voice?.name ?? null); setTimeout(() => u.onend?.(), 10); } };
+      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+    })()` });
+    try {
+      await checkScreen('Grown-up page: every voice on this device, try one, use one', '#grown-ups', {
+        ready: 'document.querySelectorAll(".gu-all-voice").length === 5',
+        then: async () => {
+          await evaluate(`localStorage.removeItem('little-pond.voice')`);
+          await evaluate(`document.querySelector('.gu-all-voices').open = true`);
+          const title = await evaluate(`document.querySelector('.gu-all-title').textContent`);
+          if (title !== 'Every voice on this device (5 English, 1 other)') return `the list is called "${title}"`;
+          const rows = await evaluate(`[...document.querySelectorAll('.gu-all-voice')].map((row) => row.querySelector('.gu-all-name').textContent + ' | ' + row.querySelector('.gu-all-detail').textContent + ' | ' + row.querySelectorAll('button').length)`);
+          const want = ['Samantha | en-US · Compact · device default | 2', '✓ Ava (Premium) | en-US · Premium | 2', 'Daniel | en-GB · Compact | 2', 'Fred | en-US · a novelty voice: never used | 0', 'Online English | en-US · online: never used | 0'];
+          if (JSON.stringify(rows) !== JSON.stringify(want)) return `the voices listed are ${JSON.stringify(rows)}`;
+          const small = await evaluate(`Math.min(...[...document.querySelectorAll('.gu-all-voice button, .gu-all-title')].map((b) => b.getBoundingClientRect().height))`);
+          if (small < 64) return `a button in the voice list is only ${small}px tall`;
+          await evaluate(`window.__spoken.length = 0; document.querySelectorAll('.gu-all-try')[2].click()`);
+          if (JSON.stringify(await evaluate('window.__spoken')) !== '["Daniel"]') return `▶ spoke with ${JSON.stringify(await evaluate('window.__spoken'))}`;
+          if (!(await evaluate(`document.querySelector('.gu-voice-now').textContent`)).startsWith('Ava')) return 'trying a voice changed the voice in use';
+          await evaluate(`document.querySelectorAll('.gu-all-use')[2].click()`);
+          const after = await evaluate(`[document.querySelector('.gu-voice-now').textContent, document.querySelector('.gu-voice-pick').value, localStorage.getItem('little-pond.voice')].join(' | ')`);
+          await evaluate(`localStorage.removeItem('little-pond.voice')`);
+          return after.startsWith('Daniel') && after.endsWith('com.apple.voice.compact.en-GB.Daniel | com.apple.voice.compact.en-GB.Daniel') ? '' : `after Use: ${after}`;
+        },
+      });
+    } finally {
+      await page('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    }
+  }
+
   // The grown-up page opens only when its button is held for 2 seconds.
   await checkScreen('Grown-up button (a tap does nothing, a 2 second hold opens it)', '', {
     ready: 'Boolean(document.getElementById("grown-ups-hold"))',

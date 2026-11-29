@@ -11,7 +11,7 @@ import { make, button, plural } from './ui.js';
 import { PAGES, STICKERS, nextSticker } from './stickers.js';
 import { todaysSet } from './today.js';
 import { NAMES } from './games/index.js';
-import { speak, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice } from './voice.js';
+import { speak, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice, voiceDetails, scoreVoice, canSpeak } from './voice.js';
 import { recordSection } from './sounds.js';
 
 const today = dateKey();
@@ -535,7 +535,21 @@ function drawGrownUps() {
 // a button to hear it, and how to get a more natural one. Apple's better
 // voices are free but must be downloaded once in Settings.
 const TRY_LINE = 'Hi! Put 3 ducklings on each pad.';
-const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then close Little Pond and open it again; it picks the new voice by itself.';
+const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then come back and look for it under "Every voice on this device". If it isn\'t there, close Little Pond fully (swipe it away) and open it again.';
+const SAMPLE_LINE = 'Hi! I could read the games to you.';
+
+/** Say a short line with exactly this voice, without choosing it. */
+function sample(voice) {
+  try {
+    const synth = window.speechSynthesis;
+    if (synth.speaking || synth.pending) synth.cancel();
+    const line = new SpeechSynthesisUtterance(SAMPLE_LINE);
+    line.voice = voice;
+    line.lang = voice.lang;
+    line.rate = 0.9;
+    synth.speak(line);
+  } catch { /* no voice on this device */ }
+}
 
 function voiceSection() {
   const box = make('div', 'gu-voice');
@@ -545,35 +559,59 @@ function voiceSection() {
   const pick = make('select', 'gu-voice-pick');
   pick.setAttribute('aria-label', 'Choose a voice');
   pick.hidden = true;
-  box.append(now, tryIt, pick, steps);
+  // Every voice the device gives the app, so a grown-up can see whether a downloaded voice reaches it at all.
+  const all = make('details', 'gu-all-voices');
+  const allTitle = all.appendChild(make('summary', 'gu-all-title'));
+  const allList = all.appendChild(make('div', 'gu-all-list'));
+  box.append(now, tryIt, pick, all, steps);
+  let voices = [];
 
-  const show = (voices) => {
-    const voice = pickVoice(voices, chosenVoice());
-    if (!voice) {
-      now.textContent = 'This device has no English voice, so the games are silent.';
-      return;
-    }
-    const better = isBetter(voice);
-    now.replaceChildren(make('strong', '', voice.name), document.createTextNode(better
-      ? ' · a natural voice ✓'
-      : ' · a basic voice. A better one is free to download (below).'));
-    steps.hidden = better;
+  const choose = (uri) => {
+    chooseVoice(uri || null);
+    draw();
   };
-
-  deviceVoices().then((voices) => {
-    show(voices);
-    const good = goodVoices(voices);
-    if (good.length < 2) return;
-    pick.append(new Option('Best voice on this device', ''));
-    for (const voice of good) pick.append(new Option(`${voice.name}${isBetter(voice) ? ' ★' : ''}`, voice.voiceURI));
-    pick.value = chosenVoice() ?? '';
-    pick.hidden = false;
-    pick.addEventListener('change', () => {
-      chooseVoice(pick.value || null);
-      show(voices);
-      speak(TRY_LINE);
-    });
+  pick.addEventListener('change', () => {
+    choose(pick.value);
+    speak(TRY_LINE);
   });
+
+  function draw() {
+    const voice = pickVoice(voices, chosenVoice());
+    if (!voice) now.textContent = 'This device has no English voice, so the games are silent.';
+    else {
+      const better = isBetter(voice);
+      now.replaceChildren(make('strong', '', voice.name), document.createTextNode(better
+        ? ' · a natural voice ✓'
+        : ' · a basic voice. A better one is free to download (below).'));
+    }
+    steps.hidden = Boolean(voice && isBetter(voice));
+    const good = goodVoices(voices);
+    pick.replaceChildren(new Option('Best voice on this device', ''),
+      ...good.map((one) => new Option(`${one.name}${isBetter(one) ? ' ★' : ''}`, one.voiceURI)));
+    pick.value = good.some((one) => one.voiceURI === chosenVoice()) ? chosenVoice() : '';
+    pick.hidden = good.length < 2;
+
+    const english = voices.filter((one) => (one.lang || '').toLowerCase().startsWith('en'));
+    allTitle.textContent = `Every voice on this device (${english.length} English, ${voices.length - english.length} other)`;
+    allList.replaceChildren(...(english.length ? [] : [make('p', 'gu-voice-steps', 'This device gives the app no English voices.')]),
+      ...english.map((one) => {
+        const row = make('div', `gu-all-voice${one === voice ? ' gu-all-using' : ''}`);
+        const words = row.appendChild(make('div', 'gu-all-words'));
+        words.append(make('span', 'gu-all-name', `${one === voice ? '✓ ' : ''}${one.name}`), make('span', 'gu-all-detail', voiceDetails(one)));
+        if (scoreVoice(one) >= 0) {
+          const play = row.appendChild(button('plain-button gu-all-try', '▶', () => sample(one)));
+          play.setAttribute('aria-label', `Try ${one.name}`);
+          row.append(button('plain-button gu-all-use', 'Use', () => choose(one.voiceURI)));
+        }
+        return row;
+      }));
+  }
+
+  const load = () => deviceVoices().then((list) => { voices = list; draw(); });
+  load();
+  // A voice downloaded in Settings can arrive later: draw again whenever the list changes, and on coming back.
+  if (canSpeak()) window.speechSynthesis.addEventListener?.('voiceschanged', () => { if (box.isConnected) load(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && box.isConnected) load(); });
   return box;
 }
 

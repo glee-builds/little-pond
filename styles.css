@@ -505,6 +505,14 @@ button {
   font: inherit;
 }
 
+.gu-all-voices { justify-self: stretch; }
+.gu-all-title { min-height: 64px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+.gu-all-voice { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); }
+.gu-all-words { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.gu-all-name { font-weight: 800; overflow-wrap: anywhere; }
+.gu-all-detail { font-size: 0.9rem; color: var(--muted); }
+.gu-all-voice .gu-all-try, .gu-all-voice .gu-all-use { flex: none; min-width: 64px; min-height: 64px; }
+
 .gu-start-over {
   margin: 24px auto 0;
   min-width: 160px;

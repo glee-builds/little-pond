@@ -355,3 +355,148 @@ Title case only: Whose Button Is This?, Tortoise Finds His Home, Tom the Banana 
 ## Dropped after review
 
 - Sbu's Special Shoes: the faint pencil pictures nearly vanish at phone size.
+
+## Story structure swap (2026-11-29, later)
+
+The owner found that many books "don't seem like they follow good story structure". Each book was scored on five things a young listener can follow by ear: one main character, a want or a problem, two or more tries, a turn where it gets solved, and an ending that ties back. Only 16 of the 64 were real stories; 36 were lists (colors, the weather, "I enjoy ...") where the order round had no right order. The owner chose "Swap and fix".
+
+- **Dropped (30):** What if...?; How about you?; Azizi the Doll; Zama is great!; Counting animals; Our day at the zoo; My Trip to the Zoo; My teacher; Teacher Akinyi; Sunday at the park; I enjoy; The rainbow; Jojo and Cow; Pendo our cow; Things I Do at School; My mother planted; Where is my bat?; My Village; What are you doing?; Khalai Talks to Plants; Clever Cat; Look at the Animals; My Body; Let's Go; Listen; I Can Do This; My Family; Red; Yellow; The Weather Book.
+- **Added (26):** Amazing Daisy!; Why Is Nita Upside Down?; Rafiki's Style; I Will Help You; There Must Be a Rainbow; Lory Dory; The Race; Too Small; Dog and Crocodile; The Clever Little Bird; Goat, Dog and Cow; Keke's Swing; The Monkey and the Crocodile; No Pigs Allowed; My First Pair of Shoes; Big Blue Bus; Andiswa Soccer Star; The Clever Jackal and the Foolish Crow; 'M'e Maneo's Pumpkin; Curious Baby Elephant; Hare and Tortoise Work Together; New Pussy Cat; Oscar the Shark; Rabbit Goes to a Party; How Night Came to Opio's Village; My Friend Coco.
+- **Reversed from the first import:** Too Small, Rafiki's Style, Lory Dory, Amazing Daisy, Why Is Nita Upside Down? and Oscar the Shark were left out before for their pictures (faint, abstract or mixed). They are in now because their stories are strong; Too Small's questions use pictures that differ (the yellow raincoat, the last page).
+- **Considered and not used:** A Wise Crow (its pictures in the image bank belong to other books); The Dancing Goat (a picture says "Die happy!"); Little Badger Goes to the Moon (collage pictures that rarely show Badger); How Ant Saved Dove (28 pages); Sima and Siza, Hen Tricks Eagle, Rooster and Hare, The Rat, Crocodile and Baboon, Why Hippos Have No Hair, How Tortoise's Nose Became Crooked, Chicken and Millipede (too frightening or unkind for this age); Thandi Misses Her School Bus (a stranger walks her to school); Mod the Toad and Wind (frightening); the Book Dash books with no pictures on GitHub.
+- **New words over the pictures:** Come Back, Cat!, Bathtub Safari, A Beautiful Day, Counting Cats and Soccer Game got a want and an ending in words that say what the pictures show (credits say "new words for some pages"). Walking Together got a first line saying where they are going.
+- **Colour pictures for Goat, Dog and Cow** come from Global Storybooks (the coloured version of the same drawings).
+
+### Page changes
+
+
+#### Come back, cat!
+
+- p1: `Come back, cat! Play with me.` → `Come back, cat! I want to play with you.`
+- p3: `Come back, cat! That's way too high.` → `But the cat climbs the curtain. Come back, cat! That's way too high.`
+- p5: `` → `Off runs the cat!`
+- p6: `Come back, cat! That's not yours.` → `The cat plays with the washing. Come back, cat! Those socks are not yours.`
+- p7: `Come back, cat! What have you got?` → `Come back, cat! What have you got? A ball of wool!`
+- p8: `Come back, cat. That's not your friend!` → `Come back, cat. That hen is not your friend!`
+- p9: `Hello, cat! Are you back?` → `Hello, cat! Are you back? Now will you play with me?`
+- p11: `Cat?` → `Cat? Where are you, cat?`
+- p12: `` → `There you are, fast asleep on the rug. Sleep well, cat.`
+
+#### A Beautiful Day
+
+- p4: `` → `Off they all go to the river.`
+- p5: `"I'll race you to that tree," Nicholas says.` → `"I'll race you to that tree," Nicholas says. He really wants to win a race today.`
+- p9: `"Race you to the water!" says Jacob.` → `"Race you to the water!" says Jacob. This time Nicholas runs his very fastest. Splash! He wins!`
+- p12: `` → `"What a beautiful day," says Nicholas. "I won a race!" And he falls fast asleep.`
+
+#### Bathtub Safari
+
+- p2: `There's a SWOOSH. And a swish of a tail. And then...` → `Jack wants an adventure, right here in the bath. There's a SWOOSH. And a swish of a tail...`
+- p3: `Jack's bathtub safari begins!` → `Jack's bathtub safari begins! A crocodile swims by.`
+- p4: `Look at what's coming! There's a twist and a turn... Something's growing... It's a...` → `Look at what's coming! There's a twist and a turn... Something's growing... It's an elephant!`
+- p5: `TOOOT!` → `TOOOT! goes the elephant.`
+- p6: `There's a RUMBLE! Up, up! It's going up and...` → `There's a RUMBLE! A giraffe lifts Jack up, up, up and...`
+- p7: `SPLASH!` → `SPLASH! Down the long neck he slides!`
+- p8: `There's a SPLOSH. Something bubbles. It's time to...` → `There's a SPLOSH. Something bubbles. A hippo! It's time for a ride.`
+- p9: `Aaaah! But something's lurking in the background...` → `Aaaah! But something's hiding behind the bubbles...`
+- p10: `ROAR!` → `ROAR! A lion! But Jack is not scared. He roars right back!`
+- p12: `` → `Jack is clean, and sleepy. Maybe tomorrow's bath will be a safari too.`
+
+#### Grandpa's Gold
+
+- p9: `"You see?" said Monkey. "And he can take them out."` → `"You see?" said Monkey. Grandpa Monkey smiled a big smile, and his teeth shone gold! "And he can take them out," said Monkey.`
+- p11: `"Waaah!" said Grandpa Monkey. And there are enough...` → `"Waaah!" said Grandpa Monkey, and out came his gold teeth. Now everyone believed Monkey. And there were enough laughs...`
+
+#### Counting cats
+
+- p1: `How many cats? Zero cats.` → `Sizwe loves cats. "Please, Mama, can I have a cat?" How many cats? Zero cats.`
+- p2: `How many cats? One cat.` → `Then a cat comes to stay. How many cats? One cat.`
+- p9: `How many cats? Eight cats.` → `How many cats? Eight cats. "That is enough cats!" says Mama.`
+- p10: `What's this we see? A kitten is stuck in a tree! "I will rescue you!"` → `What's this? A little kitten is stuck in a tree! "I will rescue you!" says Sizwe.`
+- p11: `"Mama, can we keep him? Just one more." How many cats? Nine cats.` → `Sizwe carries the kitten down. "Mama, can we keep him? Just one more?" Mama smiles. How many cats? Nine cats!`
+
+#### A very tall man
+
+- p1: `His hoe was too short.` → `There was a man who was very, very tall. His hoe was too short.`
+- p11: `He left his house and lived in a big forest. He lived for many years.` → `At last, everything was the right size. He left his house and lived in a big forest, among the tall trees. He lived happily for many years.`
+
+#### Porridge
+
+- p12: `"Dad, when will Mom be home?" asks Zama.` → `"Dad, when will Mom be home?" asks Zama. "Tonight," laughs Dad. "And tomorrow she can teach me to make the best porridge." Zama laughs too.`
+
+#### Rainbow visits the village
+
+- p12: `Neno asked, "Is it ours? Can we keep it here?" But the man had already gone away.` → `"Is it ours? Can we keep it here?" asked Neno. But the man had already gone away. So Kobole and Neno stopped arguing, and everyone looked up at the rainbow together.`
+
+#### Soccer game
+
+- p1: `We love soccer.` → `We love soccer. But we have only one old ball, and no team shirts.`
+- p8: `Moloko has new soccer kits and balls for all of us! What a great surprise!` → `Moloko has new soccer shirts and balls for all of us! Now we look like a real team!`
+
+#### Rain for Nomvula
+
+- p8: `"Nomvula, you don't want to listen, my child. Come closer, let me dry and comb your hair." Splash, splash, splash! Your hair is wet!` → `"Nomvula, you got your wish, my child! Come closer, let me dry and comb your hair." Splash, splash, splash! What a happy, wet day!`
+
+#### Whose Button Is This?
+
+- p5: `"Hey there, is this yours?"` → `"Hey there, traffic light! Is this button yours?"`
+- p6: `The green man said nothing. He just turned red. "What a rude person."` → `The little green man said nothing. He just turned red! "Not very friendly," said Tinny Tim.`
+
+#### Walking Together
+
+- p1: `When we go walking and the road is long, we'll walk together singing a song.` → `Today we are walking to the clinic. The road is long, so we'll walk together, singing a song.`
+
+#### Where Is My Cat?
+
+- p1: `Where is my cat?` → `It is dinner time. Where is my cat?`
+- p8: `Here it is!` → `Here it is! Dinner time, cat!`
+
+#### New Shoes
+
+- p1: `Sipho goes to town with his sister.` → `Sipho has a big soccer match today. But first, he goes to town with his sister.`
+- p3: `Sipho sees something he likes.` → `Sipho sees something he likes: soccer shoes! He has never had real soccer shoes.`
+- p7: `Why are they in such a hurry to get home?` → `They hurry home. The match starts soon!`
+
+#### I Will Help You
+
+- p8: `"Don't come home until you find that money!"` → `"Go back and look for that money!" says Gogo.`
+
+#### The Race
+
+- p3: `The snail prepared a hundred bits of paper and wrote the same message on them.` → `The snail had a clever plan. He wrote the same message on a hundred bits of paper.`
+
+#### The Monkey and the Crocodile
+
+- p8: `The monkey said, "Dear crocodile, I know you want to eat me. I am very old and you can have my body. But I must say goodbye to my children in that big tree." So the crocodile gave him a ride on his back!` → `The monkey said, "Dear crocodile, I know you want to eat me. But first I must say goodbye to my children in that big tree." So the crocodile gave him a ride on his back!`
+- p10: `The monkey laughed and said, "What a fool you were to believe me!" and disappeared behind the branches of the tree. The crocodile never did catch that clever monkey!` → `The monkey laughed and said, "You should not believe everything you hear!" And he disappeared behind the branches. The crocodile never did catch that clever monkey!`
+
+#### 'M'e Maneo's Pumpkin
+
+- p2: `'M'e Maneo wanted to move the pumpkin. She went to her neighbour. "'M'e Mapalesa,' she said,"please help me to move my pumpkin. It is blocking my path." The two ladies pushed and pushed, but that pumpkin did not move.` → `'M'e Maneo wanted to move the pumpkin. She went to her neighbour, 'M'e Mapalesa. "Please help me move my pumpkin," she said. The two ladies pushed and pushed, but that pumpkin did not move.`
+- p3: `They went to 'M'e Masello. "Please help us move 'M'e Maneo's pumpkin!" they asked. 'M'e Masello came to help them. The three ladies pushed and pushed that pumpkin, but still it did not move. "I don't know what to do," said 'M'e Maneo.` → `They went to 'M'e Masello. She came to help them. The three ladies pushed and pushed, but still that pumpkin did not move. "I don't know what to do," said 'M'e Maneo.`
+- p9: `Out of the pumpkin came a moloi. She had one arm, one eye and one leg. She looked terrible. "Don't disturb me," said the moloi in a big voice, "I am the pumpkin chief." The pumpkin closed again.` → `Out of the pumpkin came a moloi, with one arm, one eye and one leg. "Don't disturb me," she said in a big voice. "I am the pumpkin chief." The pumpkin closed again.`
+- p10: `The shepherds were very frightened. They ran home to tell their parents. "Oh! We are so lucky!" said their parents. "Don't you know about the pumpkin moloi?" "It is a very special pumpkin," said the shepherds' parents. "You must leave it alone." "Next summer the pumpkin will open again and the moloi will scatter pumpkin seeds all over our villages. We will have many, many pumpkins to eat," said the shepherd's parents.` → `The shepherds ran home to tell their parents. "We are so lucky!" said their parents. "Leave that pumpkin alone. Next summer the moloi will scatter its seeds, and we will have many, many pumpkins to eat."`
+
+#### Hare and Tortoise Work Together
+
+- p1: `Do you remember the Great Race between the hare and the tortoise? For a long time, no one in the entire animal kingdom could talk about anything but the Great Race and its two contestants.` → `Do you remember the great race between the hare and the tortoise? The tortoise won, because he was slow and steady.`
+- p2: `We all know that the rabbit was defeated because he was lazy and overconfident. We know that the tortoise won the race because he was slow and steady. The forest animals knew this too, and continued to respect both creatures equally.` → `The hare lost, because he stopped for a nap. But the hare and the tortoise stayed good friends.`
+- p3: `Even the two competitors remained friends. The tortoise did not assume airs because he had won, and the hare, realising he had been defeated fair and square, bore the tortoise no grudge.` → `Even after the race, they were friends. The tortoise did not boast, and the hare was not cross.`
+- p4: `Many months passed. The king of the jungle where the hare and the tortoise lived had some important matters to discuss with the king of the neighbouring jungle. But the first king could not leave his jungle just then. He decided, instead, to send the hare and tortoise to the neighbouring king, as his representatives.` → `Many months later, the king of the jungle had an important message for the king next door. He could not go himself. So he sent the hare and the tortoise.`
+- p5: `"At least one of you must go to the neighbouring kingdom," ordered the king, when the hare and the tortoise had presented themselves. "I want you to discuss certain important matters with the king there, and come back to me with his thoughts on those matters."` → `"Take my message to the king next door," said the king, "and bring me back his answer."`
+- p6: `"Now go!" he said, as he dismissed them. "And mind, you only have a day to complete the task."` → `"Now go!" he said. "And you only have one day."`
+- p9: `The plan was for the hare to carry the tortoise over the thorny parts of the route, and for the tortoise to carry the hare across the two rivers.` → `So they made a plan. The hare would carry the tortoise over the thorns, and the tortoise would carry the hare across the rivers.`
+- p10: `The next day, they collected the various messages from their king and were ready to go. The hare made short work of the thorny parts of the route with his giant loping strides, while the tortoise held on for dear life.` → `The next day, off they went. The hare ran over the thorny path with big jumps, while the tortoise held on tight.`
+- p12: `The tortoise swam across the river gracefully. Once both rivers had been crossed, it did not take them long to arrive at the neighbouring kingdom.` → `The tortoise swam across the river. Soon both rivers were crossed, and they came to the next kingdom.`
+- p13: `After long discussions with the neighbouring king on all the matters raised by their own king, the hare and the tortoise were ready to leave.` → `They gave the king their message, and he gave them his answer.`
+- p14: `The journey home was even smoother than the outward journey, since both the hare and the tortoise now knew exactly what to do. The two old rivals had worked so well that they reached the king well ahead of the deadline he had set!` → `The way home was even easier, because now they knew just what to do. Working together, they were back long before the day was over!`
+
+#### How Night Came to Opio's Village
+
+- p3: `After many days, he came to a village. He went to one of the houses and said to the owner, "I have chased an antelope for a long time and I am very tired. I want to rest." The man said, "Sit down and rest. Would you like some beer?" Opio was very thirsty so he drank some. Then he went to sleep.` → `After many days, he came to a village. "I am very tired," he said. "May I rest here?" The man of the house said, "Sit down and rest." So Opio went to sleep.`
+- p4: `When he woke up, he couldn't see. He opened and closed his eyes many times. "You have given me something very bad to drink," he said to the man. "I can't see properly anymore!" "There is nothing wrong with you," the man replied. "It's night now. Haven't you ever seen night? When the day leaves, the night comes."` → `When he woke up, he couldn't see. "Something is wrong with my eyes!" he said. "There is nothing wrong with you," said the man. "It's night now. When the day leaves, the night comes."`
+- p6: `The next morning he asked his friend, "How can I take the night to my own village? I want my people to see the night." "When it starts to get dark this evening, walk to your village. If you look straight in front, the night will follow you. But you must not look back. If you look back, the night will go away."` → `The next morning Opio asked, "How can I take the night home? I want my people to see it." "At sunset, walk home," said his friend. "The night will follow you. But you must not look back."`
+
+#### My Friend Coco
+
+- p2: `After putting him down, my uncle turned to me and asked, "What name will you give him?" I looked at my puppy, and said, "Coco." My uncle was surprised. He asked, "Why do you call him Coco?" I said, "Because he looks like cocoa."` → `My uncle asked, "What name will you give him?" I looked at my puppy and said, "Coco, because he looks like cocoa."`

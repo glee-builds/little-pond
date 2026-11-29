@@ -41,6 +41,12 @@ export const names = ({ word, also = [] }) => [word, ...also];
 // play at any moment, which an <audio> tag can't
 // do on an iPhone.
 let context = null;
+// iPhones mute a page's sounds when the ring switch is on silent. Safari 17
+// and later let a page say it plays media, as a video does, so its sounds
+// play on silent too. Older Safari has no audioSession and skips this.
+if (typeof navigator !== 'undefined' && navigator.audioSession) {
+  try { navigator.audioSession.type = 'playback'; } catch { /* not allowed here */ }
+}
 export const audio = () => (context ??= new (window.AudioContext ?? window.webkitAudioContext)());
 
 if (typeof document !== 'undefined') {

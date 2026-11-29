@@ -22,13 +22,13 @@ Shared rules for all coding projects are in `../CLAUDE.md`, and they apply here.
 - **Old iPads:** the app must run on Safari 15.4. Nothing newer in CSS or JavaScript without a fallback (`color-mix()` sits inside `@supports`, under "Soft colors" in `styles.css`).
 - **Character:** a duckling (`assets/duck.svg`), drawn for this app in the style of Lily Pad's frog. The app icon is the duckling on a lily pad at sunrise.
 - **Scene:** `src/scene.js` has the pieces games are made of: ducklings, tap-to-count, answer cards (`dotCards` for numbers, `pictureCards` for words; they can sleep until the player has counted or watched), the round check button, drag-or-tap (`draggable`), the bank of ducklings to move onto pads, and `playRounds`, which runs a game's rounds (the spoken line, the speaker button, the round dots, misses, and the player's place if the phone locks). A game describes each round as data and gives `playRounds` three things: `prompt`, `check`, and `draw`. A piece moves into `src/scene.js` (and its styles into `styles.css`) once two games use it.
-- **Story Time:** the Stories group's game. The device's voice reads a 4-page book (`data/stories.json`), then 3 rounds: the pictures in order and two picture questions. Each day gets the next book in a fixed shuffled order (`data()` passes the day's number), so with 61 books none comes back within 60 days; `tests/story-time.test.js` fails below 60. A book's words are shown under its picture for a grown-up, never needed to play.
+- **Story Time:** the Stories group's game. Heart (or the device's voice) reads a 4-page book (`data/stories.json`), then 3 rounds: the pictures in order and two picture questions. Each day gets the next book in a fixed shuffled order (`data()` passes the day's number), so with 61 books none comes back within 60 days; `tests/story-time.test.js` fails below 60. A book's words are shown under its picture for a grown-up, never needed to play.
 - **Sound games:** letter sounds are recorded on the grown-up page and kept in IndexedDB by `src/sounds.js`; the words and their pictures are in `data/words.json`. A game that needs them exports two more things: `data()`, which gives what `generate` needs after the seed and level (the word list and the recorded letters), and `available()`, which says whether enough is recorded to play. Until it is, the game stays out of today's set.
 - **Daily set:** `src/today.js` picks 2 Numbers games and 2 Sounds games a day (3 and 1 when only one Sounds game can be played; all Numbers until one can), then a Stories game last. Hear the Word and Word to Picture need no recordings. The 7 days before today can be played from the home screen (`?day=2026-11-20`).
 - **Levels:** each game has `levels` in its `meta`; up after 3 easy days in a row, down after 2 hard ones (`src/progress.js`). No level is shown to the player.
 - **Stickers:** the first finish of each game each day gives a gift (`src/stickers.js`, the same book as Lily Pad).
 - **Grown-up page:** opened by holding its button for 2 seconds.
-- **Spoken instructions:** the device's built-in voice (`src/voice.js`), only voices stored on the device. A speaker button repeats the line.
+- **Spoken instructions:** Heart, a recorded voice, reads every line it has a recording for (`src/clips.js`): one clip per sentence in `audio/heart/`, made on a computer with Kokoro (`af_heart`, open-source, free) by `tools/clips/`. A line with any sentence unrecorded falls back to the device's built-in voice (`src/voice.js`, only voices stored on the device). A grown-up can switch Heart off. **When a game's wording changes, or a book or sticker is added,** run `node tools/clips/lines.mjs`, then `python3 tools/clips/make.py`, and commit the new clips; `tests/clips.test.js` checks the stories, numbers, stickers and app lines. A speaker button repeats the line.
 - **Letter sounds:** recorded by a grown-up on the grown-up page and kept on the phone (IndexedDB). Never in the repo.
 - **Kind to a miss:** right moves on; the third miss shows the answer and moves on. Tap-to-count is never a miss or a hint.
 
@@ -49,7 +49,10 @@ Kids' app rules in `../CLAUDE.md` apply. This project adds:
 ```
 index.html          home screen: the pond, today's games, and the end-of-game card
 styles.css
-sw.js               service worker: offline play, newest files when online
+sw.js               service worker: offline play, newest files when online;
+                    saves Heart's clips in their own cache
+audio/heart/        Heart's recordings, one .mp3 per sentence, and index.json
+tools/clips/        lines.mjs lists every sentence; make.py records them
 assets/             the duckling, the icon, the Andika font
 data/words.json     the three-letter words and pictures the sound games share
 data/long-words.json  four- and five-letter words, read one sound per letter
@@ -63,7 +66,8 @@ src/mix.js          makes one game from the rounds of its parts
 src/sounds.js       recording and playing letter sounds; the word list
 src/sounds.css      the "Record sounds" part of the grown-up page
 src/today.js        which games make up today's set
-src/voice.js        saying lines aloud with the device's own voice
+src/voice.js        saying lines aloud: Heart's recordings, or the device's own voice
+src/clips.js        Heart: which clips a line needs, and playing them
 src/ui.js           small helpers (make, button, wiggle, round dots, plural, range)
 src/seed.js progress.js stickers.js pond.js rounds.js   shared with Lily Pad
 tests/              one test file per game; screens.mjs opens every screen

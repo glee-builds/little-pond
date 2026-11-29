@@ -490,6 +490,7 @@ button {
   justify-items: start;
 }
 
+.gu-heart-now,
 .gu-voice-now,
 .gu-voice-steps {
   margin: 0;

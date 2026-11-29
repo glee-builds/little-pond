@@ -89,7 +89,7 @@ export async function remove(letter) {
 // play at any moment, which an <audio> tag can't
 // do on an iPhone.
 let context = null;
-const audio = () => (context ??= new (window.AudioContext ?? window.webkitAudioContext)());
+export const audio = () => (context ??= new (window.AudioContext ?? window.webkitAudioContext)());
 
 if (typeof document !== 'undefined') {
   const wake = () => {

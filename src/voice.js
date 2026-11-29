@@ -7,6 +7,8 @@
 // device has. Only voices that live on the device are used, so nothing is
 // sent over the internet.
 
+import { clipsFor, heartOn, knownClips, playClips, stopClips } from './clips.js';
+
 // Higher-quality voices say so in their name: "Ava (Premium)", "Samantha (Enhanced)".
 const QUALITY = [[/premium/i, 40], [/enhanced/i, 30], [/natural/i, 30], [/siri/i, 20]];
 // Clear, friendly voices found on phones, tablets, and computers.
@@ -114,6 +116,7 @@ export const sayTime = (parts) => 1500 + parts.reduce((ms, { text, rate }) => ms
  * wait for a line to finish before moving on.
  */
 export function say(parts) {
+  stopClips();
   return new Promise((resolve) => {
     try {
       const synth = window.speechSynthesis;
@@ -142,9 +145,20 @@ export function say(parts) {
 // Asking early means the list is ready by the first game.
 if (canSpeak()) window.speechSynthesis.getVoices();
 
-/** Say one line, a little slower than normal speech. The promise settles when it has been said. */
+/**
+ * Say one line. Heart (a recorded voice, src/clips.js) says it if every
+ * sentence has a recording; otherwise the device's voice says it, a little
+ * slower than normal speech. The promise settles when it has been said.
+ */
 export function speak(text) {
-  return canSpeak() ? say([{ text, rate: 0.9 }]) : Promise.resolve();
+  const device = () => (canSpeak() ? say([{ text, rate: 0.9 }]) : Promise.resolve());
+  const names = heartOn() ? clipsFor(text, knownClips()) : null;
+  if (!names) return device();
+  if (canSpeak()) {
+    const synth = window.speechSynthesis;
+    if (synth.speaking || synth.pending) synth.cancel(); // stop a line the device was still saying
+  }
+  return playClips(names).then((played) => (played ? undefined : device()));
 }
 
 /**

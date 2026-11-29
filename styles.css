@@ -481,6 +481,28 @@ button {
   font-weight: 700;
 }
 
+/* Reading voice: the voice in use, a button to hear it, and how to get a better one. */
+.gu-voice {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.gu-voice-now,
+.gu-voice-steps {
+  margin: 0;
+}
+
+.gu-voice-steps {
+  color: var(--muted);
+}
+
+.gu-voice-pick {
+  min-height: 48px;
+  max-width: 100%;
+  font: inherit;
+}
+
 .gu-start-over {
   margin: 24px auto 0;
   min-width: 160px;

@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickVoice, scoreVoice, speak, sayTime } from '../src/voice.js';
+import { pickVoice, scoreVoice, speak, sayTime, isBetter, goodVoices } from '../src/voice.js';
 
 const voice = (name, lang = 'en-US', extra = {}) => ({ name, lang, localService: true, voiceURI: name, ...extra });
 
@@ -44,4 +44,19 @@ test('speak settles even where nothing can talk, so a game never waits forever',
 test('the backstop allows longer for a longer line, and longer when it is slower', () => {
   assert.ok(sayTime([{ text: 'Yes! 3 and 4 make 7.', rate: 0.9 }]) > sayTime([{ text: 'Yes!', rate: 0.9 }]));
   assert.ok(sayTime([{ text: 'Yes!', rate: 0.5 }]) > sayTime([{ text: 'Yes!', rate: 1 }]));
+});
+
+test('a voice a grown-up chose wins, if it is still on the device and usable', () => {
+  const voices = [voice('Ava (Premium)'), voice('Daniel', 'en-GB'), voice('Zarvox')];
+  assert.equal(pickVoice(voices, 'Daniel').name, 'Daniel');
+  assert.equal(pickVoice(voices, 'Gone').name, 'Ava (Premium)');   // deleted from the device
+  assert.equal(pickVoice(voices, 'Zarvox').name, 'Ava (Premium)'); // never a novelty voice
+});
+
+test('the better voices are told apart from the basic ones, and listed first', () => {
+  assert.ok(isBetter(voice('Ava (Premium)')));
+  assert.ok(isBetter(voice('Samantha', 'en-US', { voiceURI: 'com.apple.voice.enhanced.en-US.Samantha' })));
+  assert.ok(!isBetter(voice('Samantha', 'en-US', { voiceURI: 'com.apple.voice.compact.en-US.Samantha' })));
+  const names = goodVoices([voice('Daniel', 'en-GB'), voice('Fred'), voice('Zoe (Premium)')]).map(({ name }) => name);
+  assert.deepEqual(names, ['Zoe (Premium)', 'Daniel']);
 });

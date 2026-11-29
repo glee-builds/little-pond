@@ -28,8 +28,26 @@ export function scoreVoice(voice) {
   return score;
 }
 
-/** The best voice in a list (from speechSynthesis.getVoices()), or null to use the device's default. */
-export function pickVoice(voices) {
+/** True if a voice is one of the better, more natural ones ("Ava (Premium)", "Samantha (Enhanced)"). */
+export const isBetter = (voice) => QUALITY.slice(0, 3).some(([pattern]) => pattern.test(voice.name || '') || pattern.test(voice.voiceURI || ''));
+
+// A grown-up can choose a voice on the grown-up page; it is kept here, by its voiceURI.
+const CHOSEN_KEY = 'little-pond.voice';
+export function chosenVoice() {
+  try { return localStorage.getItem(CHOSEN_KEY); } catch { return null; }
+}
+export function chooseVoice(uri) {
+  try { if (uri) localStorage.setItem(CHOSEN_KEY, uri); else localStorage.removeItem(CHOSEN_KEY); } catch { /* storage is off */ }
+}
+
+/**
+ * The best voice in a list (from speechSynthesis.getVoices()), or null to
+ * use the device's default. A voice a grown-up chose (`chosen`, its
+ * voiceURI) wins, as long as it is still on the device and usable.
+ */
+export function pickVoice(voices, chosen = null) {
+  const picked = chosen && voices.find((voice) => voice.voiceURI === chosen);
+  if (picked && scoreVoice(picked) >= 0) return picked;
   let best = null;
   let bestScore = 0;
   for (const voice of voices) {
@@ -37,6 +55,23 @@ export function pickVoice(voices) {
     if (score > bestScore) [best, bestScore] = [voice, score];
   }
   return best;
+}
+
+/** The usable voices in a list, best first: the choices offered on the grown-up page. */
+export const goodVoices = (voices) => voices.filter((voice) => scoreVoice(voice) >= 0)
+  .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+/** The voices on this device, once the list has loaded (it can take a moment). */
+export async function deviceVoices() {
+  if (!canSpeak()) return [];
+  const synth = window.speechSynthesis;
+  if (!synth.getVoices().length) {
+    await new Promise((resolve) => {
+      synth.addEventListener?.('voiceschanged', resolve, { once: true });
+      setTimeout(resolve, 2000);
+    });
+  }
+  return synth.getVoices();
 }
 
 /** True if this device can read aloud. */
@@ -63,7 +98,7 @@ export function say(parts) {
       // Only stop what is playing: on some iPhones, stopping when nothing
       // plays can swallow the next line too.
       if (synth.speaking || synth.pending) synth.cancel();
-      const voice = pickVoice(synth.getVoices());
+      const voice = pickVoice(synth.getVoices(), chosenVoice());
       const backstop = setTimeout(resolve, sayTime(parts));
       parts.forEach(({ text, rate }, i) => {
         const speech = new SpeechSynthesisUtterance(text);

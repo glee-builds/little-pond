@@ -19,4 +19,5 @@ export const NAMES = [
   'build-a-word',
   'hear-the-word',
   'word-to-picture',
+  'story-time',
 ];

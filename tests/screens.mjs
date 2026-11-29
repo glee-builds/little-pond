@@ -183,7 +183,9 @@ const inGame = (game, code) => evaluate(`(async () => {
   const wait = (ms = 150) => new Promise((resolve) => setTimeout(resolve, ms));
   ${code}
 })()`);
-const drawn = (game) => `(() => { const G = document.getElementById('game-${game}'); return Boolean(G?.round) && (${GAMES[game].ready}); })()`;
+// A plays file may export `start`: JavaScript run each time the check looks, before the
+// first round (Story Time turns the pages of its book).
+const drawn = (game) => `(() => { const G = document.getElementById('game-${game}'); if (G && !G.round) { ${GAMES[game].start ?? ''} } return Boolean(G?.round) && (${GAMES[game].ready}); })()`;
 const setProgress = (changes) => evaluate(`(() => {
   const saved = JSON.parse(localStorage.getItem('little-pond.progress') || 'null') || { streak: 0, totalDays: 0, lastDay: null, finished: {}, plays: {} };
   localStorage.setItem('little-pond.progress', JSON.stringify({ ...saved, ...${JSON.stringify(changes)} }));

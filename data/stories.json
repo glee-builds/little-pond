@@ -1613,7 +1613,7 @@
         "wrong": [
           {
             "picture": "🗞️",
-            "word": "A map"
+            "word": "A newspaper"
           },
           {
             "picture": "✉️",
@@ -2402,7 +2402,7 @@
       {
         "ask": "What did Frog have?",
         "right": {
-          "picture": "🐸",
+          "picture": "😵",
           "word": "Hiccups"
         },
         "wrong": [

@@ -2,7 +2,6 @@
 // for what each piece is). Letter sounds are put on the "phone" the same
 // way for every sound game, so tapping a letter plays something.
 
-export { setup } from './sounds-setup.mjs';
 
 export const ready = `Boolean(G.querySelector('.wtp-letter')) && G.querySelectorAll('.choice').length > 2`;
 

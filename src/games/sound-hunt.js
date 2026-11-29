@@ -2,7 +2,7 @@
 //
 // A picture is shown and the voice says its word ("sun"). The player taps
 // the letter the word starts with. Tapping a letter first plays its sound
-// (a grown-up's recording, src/sounds.js), so the player hears "sss" and
+// (a real voice's recording, src/sounds.js), so the player hears "sss" and
 // "mmm" and matches the sound, not the letter's name. At the top level
 // some rounds ask for the last sound instead ("sun" ends with n).
 // It builds hearing the separate sounds in a word, the step before
@@ -15,7 +15,7 @@ import { createRandom } from '../seed.js';
 import { make, button } from '../ui.js';
 import { answerCards, playRounds } from '../scene.js';
 import { speak } from '../voice.js';
-import { ENOUGH, loadWords, recorded, play } from '../sounds.js';
+import { LETTERS, loadWords, play } from '../sounds.js';
 
 export const meta = {
   title: 'Sound Hunt', kind: 'sounds', levels: 3, css: true,
@@ -39,11 +39,11 @@ const CONSONANTS = [...'bcdfghjklmnprstvwz']; // no q, x, or y: not one plain so
 /** The letter a round asks for. */
 export const target = ({ word, ask }) => (ask === 'last' ? word.at(-1) : word[0]);
 
-/** The letters that can be wrong choices for `letter` in `word`: recorded, not in the word, and not close to the answer. */
+/** The letters that can be wrong choices for `letter` in `word`: has a sound, not in the word, and not close to the answer. */
 export const decoys = (word, letter, letters) => CONSONANTS.filter((other) => letters.includes(other)
   && !word.includes(other) && !close(other, letter));
 
-/** The words that can be asked: the asked letter is recorded, with enough wrong letters to go with it. */
+/** The words that can be asked: the asked letter has a sound, with enough wrong letters to go with it. */
 export function usable(words, letters, level = 1) {
   const need = rule(level).letters - 1;
   const has = new Set(letters);
@@ -52,8 +52,7 @@ export function usable(words, letters, level = 1) {
 }
 
 // What the app hands to generate (after the seed and level), and whether there is enough to play.
-export const data = async () => [await loadWords(), [...await recorded()]];
-export const available = async () => usable(...await data()).length >= ENOUGH;
+export const data = async () => [await loadWords(), Object.keys(LETTERS)];
 
 /**
  * The day's rounds: each is { word, picture, ask, choices }. `ask` is

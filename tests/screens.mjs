@@ -309,7 +309,7 @@ try {
   if (ONLY) throw new Error('only one game was asked for');
 
   await checkScreen('Sticker book', '#stickers', { ready: 'document.querySelectorAll(".sb-cover").length === 32' });
-  await checkScreen('Grown-up page', '#grown-ups', { ready: 'document.querySelectorAll(".gu-day").length === 28 && document.querySelectorAll(".gu-game").length > 0 && document.querySelectorAll(".rec-letter").length === 26' });
+  await checkScreen('Grown-up page', '#grown-ups', { ready: 'document.querySelectorAll(".gu-day").length === 28 && document.querySelectorAll(".gu-game").length > 0' });
 
   // Reading voice with a pretend iPad voice list: every voice listed, ▶ tries one voice, Use chooses it.
   {

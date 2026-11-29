@@ -33,6 +33,15 @@ test('the words never name or describe a real person: only the story\'s animals'
   for (const { id, pages } of BOOKS) for (const { text } of pages) assert.doesNotMatch(text, /\b(he|him|his|she|her)\b/i, id);
 });
 
+test('every answer comes straight from the story: a feeling asked about is a word in the book', () => {
+  for (const { id, pages, questions } of BOOKS) {
+    const text = pages.map((page) => page.text).join(' ').toLowerCase();
+    for (const { ask, right } of questions) {
+      if (/\bfeel\b/.test(ask)) assert.ok(text.includes(right.word.toLowerCase()), `${id}: "${ask}" - the book never says "${right.word}"`);
+    }
+  }
+});
+
 test('every day for two years, at every level, each round can be answered', () => {
   assert.equal(meta.levels, 3);
   everyDay((key, day) => {

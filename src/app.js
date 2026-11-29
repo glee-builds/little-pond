@@ -11,8 +11,9 @@ import { make, button, plural } from './ui.js';
 import { PAGES, STICKERS, nextSticker } from './stickers.js';
 import { todaysSet } from './today.js';
 import { NAMES } from './games/index.js';
-import { speak, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice, voiceDetails, scoreVoice, canSpeak } from './voice.js';
+import { speak, say, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice, voiceDetails, scoreVoice, canSpeak } from './voice.js';
 import { recordSection } from './sounds.js';
+import { heartOn, setHeartOn } from './clips.js';
 
 const today = dateKey();
 let progress = progressStore.load();
@@ -554,7 +555,23 @@ function sample(voice) {
 function voiceSection() {
   const box = make('div', 'gu-voice');
   const now = make('p', 'gu-voice-now', 'Looking for voices…');
-  const tryIt = button('plain-button gu-voice-try', '🔊 Try the voice', () => speak(TRY_LINE));
+  // Heart, the recorded voice (src/clips.js), reads every line it has a recording for.
+  const heartNow = make('p', 'gu-heart-now');
+  const heartSwitch = button('plain-button gu-heart-switch', '', () => {
+    setHeartOn(!heartOn());
+    drawHeart();
+    speak(TRY_LINE);
+  });
+  const drawHeart = () => {
+    const on = heartOn();
+    heartNow.replaceChildren(make('strong', '', 'Heart'), document.createTextNode(on
+      ? ' · a recorded voice reads the games ✓ Anything without a recording uses the device voice below.'
+      : ' · off. The device voice below reads everything.'));
+    heartSwitch.textContent = on ? 'Use the device voice instead' : 'Use Heart';
+  };
+  drawHeart();
+  const deviceSays = (line) => say([{ text: line, rate: 0.9 }]);
+  const tryIt = button('plain-button gu-voice-try', '🔊 Try the device voice', () => deviceSays(TRY_LINE));
   const steps = make('p', 'gu-voice-steps', VOICE_STEPS);
   const pick = make('select', 'gu-voice-pick');
   pick.setAttribute('aria-label', 'Choose a voice');
@@ -563,7 +580,7 @@ function voiceSection() {
   const all = make('details', 'gu-all-voices');
   const allTitle = all.appendChild(make('summary', 'gu-all-title'));
   const allList = all.appendChild(make('div', 'gu-all-list'));
-  box.append(now, tryIt, pick, all, steps);
+  box.append(heartNow, heartSwitch, now, tryIt, pick, all, steps);
   let voices = [];
 
   const choose = (uri) => {
@@ -572,7 +589,7 @@ function voiceSection() {
   };
   pick.addEventListener('change', () => {
     choose(pick.value);
-    speak(TRY_LINE);
+    deviceSays(TRY_LINE);
   });
 
   function draw() {

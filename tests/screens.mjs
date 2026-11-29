@@ -113,7 +113,9 @@ let dateScript = null;
 async function setDay(offset) {
   if (dateScript) await page('Page.removeScriptToEvaluateOnNewDocument', { identifier: dateScript });
   const [year, month, day] = FIRST_DAY;
+  // Heart's recordings play in real time, which would slow every check: they are off, except in the Heart check.
   const source = `(() => {
+    try { if (!sessionStorage.getItem('heart-check')) localStorage.setItem('little-pond.heartOff', '1'); } catch {}
     const Real = Date;
     const shift = new Real(${year}, ${month}, ${day + offset}, 10).getTime() - Real.now();
     window.Date = class extends Real {
@@ -353,6 +355,25 @@ try {
       await page('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     }
   }
+
+  // Heart, the recorded voice: a game's lines play from recordings, and the grown-up switch turns it off.
+  await checkScreen('Heart reads the lines', '', {
+    ready: 'true',
+    then: async () => {
+      await evaluate(`sessionStorage.setItem('heart-check', '1'); localStorage.removeItem('little-pond.heartOff')`);
+      await open('#counting', 'Boolean(document.querySelector(".scene-line"))');
+      const result = await evaluate(`(async () => {
+        const clips = await import('./src/clips.js');
+        for (let tries = 0; tries < 50 && !clips.knownClips().size; tries++) await new Promise((r) => setTimeout(r, 100));
+        const line = document.querySelector('.scene-line').textContent;
+        const names = clips.clipsFor(line, clips.knownClips());
+        if (!names) return 'no recording for "' + line + '"';
+        return (await clips.playClips(names)) ? '' : 'the recording for "' + line + '" did not play';
+      })()`);
+      await evaluate(`sessionStorage.removeItem('heart-check'); localStorage.setItem('little-pond.heartOff', '1')`);
+      return result;
+    },
+  });
 
   // The grown-up page opens only when its button is held for 2 seconds.
   await checkScreen('Grown-up button (a tap does nothing, a 2 second hold opens it)', '', {

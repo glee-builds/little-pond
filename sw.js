@@ -15,6 +15,11 @@
 // The owner's other apps share this web address, so their caches live alongside ours.
 const PREFIX = 'little-pond-';
 const CACHE = PREFIX + 'v1';
+// Heart's recordings (audio/heart/, listed in its index.json) live in their
+// own cache. A clip's name comes from its words, so a saved clip never goes
+// out of date: it is played from the cache without asking the internet.
+const CLIPS = PREFIX + 'heart';
+const CLIP_FOLDER = 'audio/heart/';
 
 // Every file the app needs, relative to this file. './' is the app itself.
 const FILES = [
@@ -23,6 +28,7 @@ const FILES = [
   'styles.css',
   'manifest.webmanifest',
   'src/app.js',
+  'src/clips.js',
   'src/pond.js',
   'src/mix.js',
   'src/progress.js',
@@ -72,6 +78,7 @@ const FILES = [
   'src/games/story-time.js',
   'src/games/word-to-picture.css',
   'src/games/word-to-picture.js',
+  'audio/heart/index.json',
   'data/long-words.json',
   'data/stories.json',
   'data/words.json',
@@ -90,16 +97,30 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
+      .then(saveClips)
       .then(() => self.skipWaiting()),
   );
 });
+
+/** Save every clip in Heart's list that isn't saved yet. A clip that fails is skipped: it is saved the first time it plays. */
+async function saveClips() {
+  try {
+    const cache = await caches.open(CLIPS);
+    const names = await (await fetch(`${CLIP_FOLDER}index.json`, { cache: 'reload' })).json();
+    const saved = new Set((await cache.keys()).map((request) => request.url));
+    const missing = names.map((name) => new URL(`${CLIP_FOLDER}${name}.mp3`, self.location).href).filter((url) => !saved.has(url));
+    for (let i = 0; i < missing.length; i += 20) {
+      await Promise.all(missing.slice(i, i + 20).map((url) => cache.add(url).catch(() => {})));
+    }
+  } catch { /* offline or no list: the clips are saved as they play */ }
+}
 
 // Clear out saved files from any older version of this worker, and start
 // looking after the app right away.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
+      .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== CLIPS).map((name) => caches.delete(name))))
       .then(() => self.clients.claim()),
   );
 });
@@ -122,9 +143,19 @@ async function newestOrSaved(request) {
   }
 }
 
+/** A clip: the saved copy if there is one; otherwise fetch it and save it. */
+async function savedOrNew(request) {
+  const cache = await caches.open(CLIPS);
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone());
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   // Only this app's own files. (The app makes no other requests anyway.)
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(newestOrSaved(request));
+  event.respondWith(new URL(request.url).pathname.includes(`/${CLIP_FOLDER}`) && request.url.endsWith('.mp3') ? savedOrNew(request) : newestOrSaved(request));
 });

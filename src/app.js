@@ -591,20 +591,28 @@ function voiceSection() {
     pick.value = good.some((one) => one.voiceURI === chosenVoice()) ? chosenVoice() : '';
     pick.hidden = good.length < 2;
 
-    const english = voices.filter((one) => (one.lang || '').toLowerCase().startsWith('en'));
-    allTitle.textContent = `Every voice on this device (${english.length} English, ${voices.length - english.length} other)`;
-    allList.replaceChildren(...(english.length ? [] : [make('p', 'gu-voice-steps', 'This device gives the app no English voices.')]),
-      ...english.map((one) => {
-        const row = make('div', `gu-all-voice${one === voice ? ' gu-all-using' : ''}`);
-        const words = row.appendChild(make('div', 'gu-all-words'));
-        words.append(make('span', 'gu-all-name', `${one === voice ? '✓ ' : ''}${one.name}`), make('span', 'gu-all-detail', voiceDetails(one)));
-        if (scoreVoice(one) >= 0) {
-          const play = row.appendChild(button('plain-button gu-all-try', '▶', () => sample(one)));
-          play.setAttribute('aria-label', `Try ${one.name}`);
-          row.append(button('plain-button gu-all-use', 'Use', () => choose(one.voiceURI)));
-        }
-        return row;
-      }));
+    // Every voice, nothing left out: English ones first, then the rest, so a voice with an odd or empty language still shows.
+    const isEnglish = (one) => (one.lang || '').toLowerCase().startsWith('en');
+    const english = voices.filter(isEnglish);
+    const rest = voices.filter((one) => !isEnglish(one));
+    allTitle.textContent = `Every voice on this device (${english.length} English, ${rest.length} other)`;
+    const row = (one) => {
+      const line = make('div', `gu-all-voice${one === voice ? ' gu-all-using' : ''}`);
+      const words = line.appendChild(make('div', 'gu-all-words'));
+      words.append(make('span', 'gu-all-name', `${one === voice ? '✓ ' : ''}${one.name}`), make('span', 'gu-all-detail', voiceDetails(one)));
+      if (scoreVoice(one) >= 0) {
+        const play = line.appendChild(button('plain-button gu-all-try', '▶', () => sample(one)));
+        play.setAttribute('aria-label', `Try ${one.name}`);
+        line.append(button('plain-button gu-all-use', 'Use', () => choose(one.voiceURI)));
+      }
+      return line;
+    };
+    allList.replaceChildren(
+      ...(voices.length ? [] : [make('p', 'gu-voice-steps', 'This device gives the app no voices at all.')]),
+      ...english.map(row),
+      ...(rest.length ? [make('p', 'gu-voice-steps gu-all-other', 'Other languages:')] : []),
+      ...rest.map(row),
+    );
   }
 
   const load = () => deviceVoices().then((list) => { voices = list; draw(); });

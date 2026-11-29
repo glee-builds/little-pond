@@ -328,14 +328,15 @@ try {
     })()` });
     try {
       await checkScreen('Grown-up page: every voice on this device, try one, use one', '#grown-ups', {
-        ready: 'document.querySelectorAll(".gu-all-voice").length === 5',
+        ready: 'document.querySelectorAll(".gu-all-voice").length === 6',
         then: async () => {
           await evaluate(`localStorage.removeItem('little-pond.voice')`);
           await evaluate(`document.querySelector('.gu-all-voices').open = true`);
           const title = await evaluate(`document.querySelector('.gu-all-title').textContent`);
           if (title !== 'Every voice on this device (5 English, 1 other)') return `the list is called "${title}"`;
           const rows = await evaluate(`[...document.querySelectorAll('.gu-all-voice')].map((row) => row.querySelector('.gu-all-name').textContent + ' | ' + row.querySelector('.gu-all-detail').textContent + ' | ' + row.querySelectorAll('button').length)`);
-          const want = ['Samantha | en-US · Compact · device default | 2', '✓ Ava (Premium) | en-US · Premium | 2', 'Daniel | en-GB · Compact | 2', 'Fred | en-US · a novelty voice: never used | 0', 'Online English | en-US · online: never used | 0'];
+          const want = ['Samantha | en-US · Compact · device default | 2', '✓ Ava (Premium) | en-US · Premium | 2', 'Daniel | en-GB · Compact | 2', 'Fred | en-US · a novelty voice: never used | 0', 'Online English | en-US · online: never used | 0', 'Thomas | fr-FR · Compact · not English | 0'];
+          if (await evaluate(`document.querySelector('.gu-all-other')?.textContent`) !== 'Other languages:') return 'no "Other languages:" note before the other voices';
           if (JSON.stringify(rows) !== JSON.stringify(want)) return `the voices listed are ${JSON.stringify(rows)}`;
           const small = await evaluate(`Math.min(...[...document.querySelectorAll('.gu-all-voice button, .gu-all-title')].map((b) => b.getBoundingClientRect().height))`);
           if (small < 64) return `a button in the voice list is only ${small}px tall`;

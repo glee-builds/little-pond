@@ -34,6 +34,25 @@ export function scoreVoice(voice) {
 /** True if a voice is one of the better, more natural ones ("Ava (Premium)", "Samantha (Enhanced)"). */
 export const isBetter = (voice) => QUALITY.slice(0, 3).some(([pattern]) => pattern.test(voice.name || '') || pattern.test(voice.voiceURI || ''));
 
+/** What kind of voice this is, from its name and voiceURI: Premium, Enhanced, Siri, Compact, or ''. */
+export function voiceKind(voice) {
+  const text = `${voice.name || ''} ${voice.voiceURI || ''}`;
+  return /premium/i.test(text) ? 'Premium' : /enhanced/i.test(text) ? 'Enhanced' : /siri/i.test(text) ? 'Siri'
+    : /compact/i.test(text) ? 'Compact' : '';
+}
+
+/** One line about a voice for the grown-up page's full list: language, kind, and why it is never used (if it isn't). */
+export function voiceDetails(voice) {
+  const parts = [voice.lang || '?'];
+  const kind = voiceKind(voice);
+  if (kind) parts.push(kind);
+  if (voice.default) parts.push('device default');
+  if (voice.localService === false) parts.push('online: never used');
+  else if (!(voice.lang || '').toLowerCase().startsWith('en')) parts.push('not English');
+  else if (scoreVoice(voice) < 0) parts.push('a novelty voice: never used');
+  return parts.join(' · ');
+}
+
 // A grown-up can choose a voice on the grown-up page; it is kept here, by its voiceURI.
 const CHOSEN_KEY = 'little-pond.voice';
 export function chosenVoice() {

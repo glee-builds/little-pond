@@ -6,7 +6,7 @@
 // "mmm" and matches the sound, not the letter's name. At the top level
 // some rounds ask for the last sound instead ("sun" ends with n).
 // It builds hearing the separate sounds in a word, the step before
-// spelling. (Like Slide, it shows the player letters.)
+// spelling. (Like the other sound games, it shows the player letters.)
 //
 // The word is always said aloud, so the player never has to name the
 // picture: a dog the player calls "puppy" is still heard as "dog".

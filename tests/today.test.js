@@ -7,14 +7,21 @@ import { todaysSet, SET_SIZE } from '../src/today.js';
 const numbers = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 const sounds = ['x', 'y'];
 
-test('a day has 3 number games and then 1 sound game, none twice', () => {
+test('a day has 2 number games and then 2 sound games, none twice', () => {
   for (let day = 0; day < 365; day++) {
     const set = todaysSet({ numbers, sounds }, day);
     assert.equal(set.length, SET_SIZE);
     assert.equal(new Set(set).size, SET_SIZE);
-    assert.ok(set.slice(0, 3).every((game) => numbers.includes(game)));
-    assert.ok(sounds.includes(set[3]));
+    assert.ok(set.slice(0, 2).every((game) => numbers.includes(game)));
+    assert.ok(set.slice(2).every((game) => sounds.includes(game)));
   }
+});
+
+test('with only one sound game, it is 3 number games and that one', () => {
+  const set = todaysSet({ numbers, sounds: ['x'] }, 9);
+  assert.equal(set.length, SET_SIZE);
+  assert.ok(set.slice(0, 3).every((game) => numbers.includes(game)));
+  assert.equal(set[3], 'x');
 });
 
 test('with no sound games, all 4 are number games', () => {

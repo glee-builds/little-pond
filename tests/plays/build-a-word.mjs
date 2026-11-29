@@ -1,8 +1,8 @@
 // How tests/screens.mjs plays Build a Word (see tests/plays/how-many.mjs for
 // what each piece is). Tiles are moved the tap-tap way: tap a tile, tap a box.
-// Letter sounds are put on the "phone" the same way as for Slide.
+// Letter sounds are put on the "phone" the same way for every sound game.
 
-export { setup } from './slide.mjs';
+export { setup } from './sounds-setup.mjs';
 
 export const ready = `Boolean(G.querySelector('.baw-box')) && G.querySelectorAll('.baw-tray .baw-tile').length > 1`;
 

@@ -7,7 +7,7 @@
 // Level 1 uses three-letter words, level 2 four-letter words, and level 3
 // four- and five-letter words with 4 pictures. The longer words can all be
 // read sound by sound (data/long-words.json: no sh, th, or silent e).
-// It builds reading a word on its own, the next step after Slide.
+// It builds reading a word on its own, one sound at a time.
 
 import { createRandom } from '../seed.js';
 import { make, button } from '../ui.js';

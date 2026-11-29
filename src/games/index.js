@@ -15,7 +15,6 @@ export const NAMES = [
   'compare',
   'share-sort',
   'shapes-patterns',
-  'slide',
   'sound-hunt',
   'build-a-word',
   'hear-the-word',

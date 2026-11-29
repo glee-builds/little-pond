@@ -64,8 +64,6 @@ const FILES = [
   'src/games/shapes.css',
   'src/games/shapes.js',
   'src/games/share-sort.js',
-  'src/games/slide.css',
-  'src/games/slide.js',
   'src/games/sort.css',
   'src/games/sort.js',
   'src/games/sound-hunt.css',

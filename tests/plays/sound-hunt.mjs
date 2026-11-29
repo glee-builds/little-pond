@@ -1,8 +1,8 @@
 // How tests/screens.mjs plays Sound Hunt (see tests/plays/how-many.mjs for
-// what each piece is). Letter sounds are put on the "phone" the same way as
-// for Slide.
+// what each piece is). Letter sounds are put on the "phone" the same way for
+// every sound game.
 
-export { setup } from './slide.mjs';
+export { setup } from './sounds-setup.mjs';
 
 export const ready = `Boolean(G.querySelector('.sh-picture')) && G.querySelectorAll('.sh-letters .choice').length > 1`;
 

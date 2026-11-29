@@ -86,7 +86,7 @@ export async function remove(letter) {
 // ---------- Playing ----------
 
 // Sounds play through one AudioContext: once a touch has woken it, it can
-// play at any moment (as the duckling slides), which an <audio> tag can't
+// play at any moment, which an <audio> tag can't
 // do on an iPhone.
 let context = null;
 const audio = () => (context ??= new (window.AudioContext ?? window.webkitAudioContext)());

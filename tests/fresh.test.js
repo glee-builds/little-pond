@@ -16,7 +16,6 @@ const LONG = read('long-words.json');
 const LETTERS = [...'abcdefghijklmnopqrstuvwxyz'];
 // What each sound game's data() gives, with every letter recorded.
 const DATA = {
-  slide: [WORDS, LETTERS],
   'sound-hunt': [WORDS, LETTERS],
   'build-a-word': [WORDS, LETTERS],
   'hear-the-word': [[...WORDS, ...LONG].map(({ word }) => word)],

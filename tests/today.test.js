@@ -41,3 +41,12 @@ test('the same day always gives the same set, and every game comes around', () =
   for (let day = 0; day < 7; day++) for (const game of todaysSet({ numbers, sounds }, day)) seen.add(game);
   assert.equal(seen.size, numbers.length + sounds.length);
 });
+
+test('a story comes last, every day there is one', () => {
+  for (let day = 0; day < 30; day++) {
+    const set = todaysSet({ numbers, sounds, stories: ['s'] }, day);
+    assert.equal(set.length, SET_SIZE + 1);
+    assert.equal(set.at(-1), 's');
+    assert.ok(set.slice(0, 2).every((game) => numbers.includes(game)));
+  }
+});

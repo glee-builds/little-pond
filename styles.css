@@ -19,6 +19,8 @@
   --words-ink: #5644c4;  /* darker, for text on white */
   --numbers: #ff8a5c;    /* orange: the Numbers group */
   --numbers-ink: #b8481a; /* darker, for text on white */
+  --stories: #e0598b;    /* pink: the Stories group */
+  --stories-ink: #a8305f; /* darker, for text on white */
   --water: #cdeef5;      /* the pond */
   --pad: #4cb062;        /* a lily pad */
   --pad-edge: #3a9a55;
@@ -1008,9 +1010,10 @@ button {
 
 /* The groups. Each sets its own color (--kind) and text color on cream
    (--kind-ink), and has its own shape beside its title, so it isn't color
-   alone: a circle for Numbers, a diamond for Sounds. */
+   alone: a circle for Numbers, a diamond for Sounds, a square for Stories. */
 .kind-numbers { --kind: var(--numbers); --kind-ink: var(--numbers-ink); }
 .kind-sounds { --kind: var(--words); --kind-ink: var(--words-ink); }
+.kind-stories { --kind: var(--stories); --kind-ink: var(--stories-ink); }
 
 .group-title { color: var(--kind-ink); }
 .group-title::before { background: var(--kind); }

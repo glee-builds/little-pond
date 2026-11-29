@@ -22,8 +22,9 @@ Shared rules for all coding projects are in `../CLAUDE.md`, and they apply here.
 - **Old iPads:** the app must run on Safari 15.4. Nothing newer in CSS or JavaScript without a fallback (`color-mix()` sits inside `@supports`, under "Soft colors" in `styles.css`).
 - **Character:** a duckling (`assets/duck.svg`), drawn for this app in the style of Lily Pad's frog. The app icon is the duckling on a lily pad at sunrise.
 - **Scene:** `src/scene.js` has the pieces games are made of: ducklings, tap-to-count, answer cards (`dotCards` for numbers, `pictureCards` for words; they can sleep until the player has counted or watched), the round check button, drag-or-tap (`draggable`), the bank of ducklings to move onto pads, and `playRounds`, which runs a game's rounds (the spoken line, the speaker button, the round dots, misses, and the player's place if the phone locks). A game describes each round as data and gives `playRounds` three things: `prompt`, `check`, and `draw`. A piece moves into `src/scene.js` (and its styles into `styles.css`) once two games use it.
+- **Story Time:** the Stories group's game. The device's voice reads a 4-page book (`data/stories.json`), then 3 rounds: the pictures in order and two picture questions. Each day gets the next book in a fixed shuffled order (`data()` passes the day's number), so with 61 books none comes back within 60 days; `tests/story-time.test.js` fails below 60. A book's words are shown under its picture for a grown-up, never needed to play.
 - **Sound games:** letter sounds are recorded on the grown-up page and kept in IndexedDB by `src/sounds.js`; the words and their pictures are in `data/words.json`. A game that needs them exports two more things: `data()`, which gives what `generate` needs after the seed and level (the word list and the recorded letters), and `available()`, which says whether enough is recorded to play. Until it is, the game stays out of today's set.
-- **Daily set:** `src/today.js` picks up to 4 games a day: 2 Numbers games and 2 Sounds games (3 and 1 when only one Sounds game can be played; all Numbers until one can). Hear the Word and Word to Picture need no recordings. The 7 days before today can be played from the home screen (`?day=2026-11-20`).
+- **Daily set:** `src/today.js` picks 2 Numbers games and 2 Sounds games a day (3 and 1 when only one Sounds game can be played; all Numbers until one can), then a Stories game last. Hear the Word and Word to Picture need no recordings. The 7 days before today can be played from the home screen (`?day=2026-11-20`).
 - **Levels:** each game has `levels` in its `meta`; up after 3 easy days in a row, down after 2 hard ones (`src/progress.js`). No level is shown to the player.
 - **Stickers:** the first finish of each game each day gives a gift (`src/stickers.js`, the same book as Lily Pad).
 - **Grown-up page:** opened by holding its button for 2 seconds.
@@ -52,11 +53,12 @@ sw.js               service worker: offline play, newest files when online
 assets/             the duckling, the icon, the Andika font
 data/words.json     the three-letter words and pictures the sound games share
 data/long-words.json  four- and five-letter words, read one sound per letter
+data/stories.json   Story Time's books: 4 pages and 2 questions each
 src/app.js          screens, starting games, stickers, the grown-up page
 src/scene.js        the pieces games are made of: ducklings, answer cards,
                     tap-to-count, drag-or-tap, the bank, playRounds
 src/games/          one .js file per game or part, with its .css beside it
-src/games/index.js  the list of games (the 9 in NAMES)
+src/games/index.js  the list of games (the 10 in NAMES)
 src/mix.js          makes one game from the rounds of its parts
 src/sounds.js       recording and playing letter sounds; the word list
 src/sounds.css      the "Record sounds" part of the grown-up page

@@ -38,6 +38,7 @@ const DAY = progressStore.daysBetween('2026-01-01', playDay);
 const GROUPS = [
   { kind: 'numbers', title: 'Numbers' },
   { kind: 'sounds', title: 'Sounds' },
+  { kind: 'stories', title: 'Stories' },
 ];
 
 // Every game, by name (src/games/index.js). Each game's file says what the
@@ -433,8 +434,9 @@ async function startGame(name) {
     // `css` is true for a game's own styles, or a list of the parts' styles for a mixed game (src/mix.js).
     await Promise.all((game.meta.css === true ? [name] : game.meta.css || []).map(loadStyles));
     // A game may export async data(): a list of more things generate needs
-    // (the sound games' word list and recorded letters), so generate stays pure.
-    const puzzle = game.generate(seedFor(playDay, name), levelFor(name), ...(await game.data?.() ?? []));
+    // (the sound games' word list and recorded letters, Story Time's books and
+    // the day's number), so generate stays pure.
+    const puzzle = game.generate(seedFor(playDay, name), levelFor(name), ...(await game.data?.({ day: DAY }) ?? []));
     // A fingerprint of the rounds: a snapshot of different rounds (a new level) is ignored.
     const fingerprint = hashString(JSON.stringify(puzzle));
     const entry = readHalfDone().games[name];

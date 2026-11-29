@@ -533,7 +533,7 @@ function drawGrownUps() {
 // a button to hear it, and how to get a more natural one. Apple's better
 // voices are free but must be downloaded once in Settings.
 const TRY_LINE = 'Hi! Put 3 ducklings on each pad.';
-const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content, Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then close Little Pond and open it again; it picks the new voice by itself.';
+const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then close Little Pond and open it again; it picks the new voice by itself.';
 
 function voiceSection() {
   const box = make('div', 'gu-voice');

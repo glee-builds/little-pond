@@ -12,6 +12,8 @@ const QUALITY = [[/premium/i, 40], [/enhanced/i, 30], [/natural/i, 30], [/siri/i
 // Clear, friendly voices found on phones, tablets, and computers.
 const GOOD_NAMES = /^(ava|samantha|allison|zoe|evan|susan|nicky|joelle|noelle|nathan|tom|karen|moira|tessa|daniel|serena|aria|jenny|michelle)\b/i;
 // Novelty and old-style synthetic voices: never pick these.
+// Voices that are novelty or old-style by their identifier, whatever their name.
+const SKIP_URIS = /eloquence|novelty/i;
 const SKIP_NAMES = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence)\b/i;
 
 /** How good a voice is for reading to a child. Higher is better; below 0 means don't use it. */
@@ -20,11 +22,12 @@ export function scoreVoice(voice) {
   const lang = (voice.lang || '').replace('_', '-').toLowerCase();
   if (!lang.startsWith('en')) return -1;
   if (voice.localService === false) return -1; // an online voice: would send the words away
-  if (SKIP_NAMES.test(name)) return -1;
+  if (SKIP_NAMES.test(name) || SKIP_URIS.test(voice.voiceURI || '')) return -1;
   let score = lang === 'en-us' ? 10 : 5;
-  for (const [pattern, points] of QUALITY) if (pattern.test(name) || pattern.test(voice.voiceURI || '')) score += points;
+  // Only the best quality word counts ("Premium" and "Siri" in one name is a Premium voice, not more).
+  score += Math.max(0, ...QUALITY.filter(([pattern]) => pattern.test(name) || pattern.test(voice.voiceURI || '')).map(([, points]) => points));
   if (GOOD_NAMES.test(name)) score += 15;
-  if (/compact/i.test(voice.voiceURI || '')) score -= 5; // the small, flatter version of a voice
+  if (/compact/i.test(voice.voiceURI || '') || /compact/i.test(name)) score -= 5; // the small, flatter version of a voice
   return score;
 }
 

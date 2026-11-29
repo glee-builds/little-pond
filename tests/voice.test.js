@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickVoice, scoreVoice } from '../src/voice.js';
+import { pickVoice, scoreVoice, speak, sayTime } from '../src/voice.js';
 
 const voice = (name, lang = 'en-US', extra = {}) => ({ name, lang, localService: true, voiceURI: name, ...extra });
 
@@ -35,4 +35,13 @@ test('US English is preferred over other English, and the compact version of a v
 
 test('no voices at all gives null', () => {
   assert.equal(pickVoice([]), null);
+});
+
+test('speak settles even where nothing can talk, so a game never waits forever', async () => {
+  await speak('Yes! 3 and 4 make 7.');
+});
+
+test('the backstop allows longer for a longer line, and longer when it is slower', () => {
+  assert.ok(sayTime([{ text: 'Yes! 3 and 4 make 7.', rate: 0.9 }]) > sayTime([{ text: 'Yes!', rate: 0.9 }]));
+  assert.ok(sayTime([{ text: 'Yes!', rate: 0.5 }]) > sayTime([{ text: 'Yes!', rate: 1 }]));
 });

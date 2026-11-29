@@ -42,32 +42,52 @@ export function pickVoice(voices) {
 /** True if this device can read aloud. */
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+// Lines being spoken. Safari can forget a line it is still saying (and stop
+// it partway) unless the page keeps hold of it, so they are kept here.
+const talking = new Set();
+
+/** About how long `parts` take to say, in milliseconds: a backstop in case the device never says it has finished. */
+export const sayTime = (parts) => 1500 + parts.reduce((ms, { text, rate }) => ms + (String(text).length * 80) / rate, 0);
+
 /**
  * Read `parts` aloud one after another, with a short pause between them.
  * Each part is { text, rate }: rate 1 is normal speed, lower is slower.
+ * Whatever was still being said stops first. Returns a promise that
+ * settles when the last part has been said (or stopped), so a game can
+ * wait for a line to finish before moving on.
  */
 export function say(parts) {
-  try {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const voice = pickVoice(synth.getVoices());
-    for (const { text, rate } of parts) {
-      const speech = new SpeechSynthesisUtterance(text);
-      speech.lang = voice ? voice.lang : 'en-US';
-      if (voice) speech.voice = voice;
-      speech.rate = rate;
-      synth.speak(speech); // they queue up and play in order
-    }
-  } catch { /* no voice on this device: the home screen says so (voiceMissing) */ }
+  return new Promise((resolve) => {
+    try {
+      const synth = window.speechSynthesis;
+      // Only stop what is playing: on some iPhones, stopping when nothing
+      // plays can swallow the next line too.
+      if (synth.speaking || synth.pending) synth.cancel();
+      const voice = pickVoice(synth.getVoices());
+      const backstop = setTimeout(resolve, sayTime(parts));
+      parts.forEach(({ text, rate }, i) => {
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = voice ? voice.lang : 'en-US';
+        if (voice) speech.voice = voice;
+        speech.rate = rate;
+        talking.add(speech);
+        speech.onend = speech.onerror = () => {
+          talking.delete(speech);
+          if (i === parts.length - 1) { clearTimeout(backstop); resolve(); }
+        };
+        synth.speak(speech); // they queue up and play in order
+      });
+    } catch { resolve(); /* no voice on this device: the home screen says so (voiceMissing) */ }
+  });
 }
 
 // Some browsers load their list of voices a moment after the page opens.
 // Asking early means the list is ready by the first game.
 if (canSpeak()) window.speechSynthesis.getVoices();
 
-/** Say one line, a little slower than normal speech. */
+/** Say one line, a little slower than normal speech. The promise settles when it has been said. */
 export function speak(text) {
-  if (canSpeak()) say([{ text, rate: 0.9 }]);
+  return canSpeak() ? say([{ text, rate: 0.9 }]) : Promise.resolve();
 }
 
 /**

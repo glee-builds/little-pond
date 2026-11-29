@@ -22,8 +22,10 @@ export const meta = {
 export const ROUNDS = 4;
 // Each level's rounds, as [pads, ducklings on each pad].
 // At most 20 ducklings, and at most 4 pads, so a phone has room for them all.
+// Each round has a different number on each pad from the round before, so
+// the player shares out 2s, then 4s, and so on, never the same twice running.
 const LEVELS = [
-  [[3, 2], [3, 3], [3, 4]],
+  [[2, 2], [2, 3], [2, 4], [3, 2], [3, 3], [3, 4], [4, 2]],
   [[2, 6], [2, 7], [2, 8], [3, 5], [4, 3], [4, 4]],
   [[2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [4, 2], [4, 3]],
   [[2, 7], [2, 8], [2, 9], [2, 10], [3, 5], [4, 4], [4, 5]],
@@ -39,8 +41,8 @@ export function generate(seed, level = 1) {
   const shapes = LEVELS[level - 1] ?? LEVELS.at(-1);
   const rounds = [];
   for (let i = 0; i < ROUNDS; i++) {
-    // Never the same round twice in a row.
-    const [pads, each] = random.pick(shapes.filter((shape) => !same(rounds.at(-1), shape)));
+    // Never the same number on each pad twice in a row.
+    const [pads, each] = random.pick(shapes.filter(([, n]) => n !== rounds.at(-1)?.each));
     rounds.push({ pads, each, fair: level >= FAIR });
   }
   return { level, rounds };
@@ -60,7 +62,7 @@ export function verify(puzzle) {
     if (round.pads * round.each > MOST) say(`more than ${MOST} ducklings`);
     if (round.fair !== (puzzle.level >= FAIR)) say(`asks the wrong way for level ${puzzle.level}`);
     if (!check(round, Array(round.pads).fill(round.each))) say('equal groups are not accepted');
-    if (i > 0 && same(puzzle.rounds[i - 1], [round.pads, round.each])) say('the same as the round before');
+    if (i > 0 && puzzle.rounds[i - 1].each === round.each) say(`${round.each} on each pad, the same as the round before`);
   });
   return { ok: problems.length === 0, problems };
 }

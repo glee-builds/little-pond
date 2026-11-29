@@ -36,6 +36,8 @@ const FILES = [
   'src/ui.js',
   'src/voice.js',
   'src/games/add-take.js',
+  'src/games/build-a-word.css',
+  'src/games/build-a-word.js',
   'src/games/compare.js',
   'src/games/counting.js',
   'src/games/groups.css',

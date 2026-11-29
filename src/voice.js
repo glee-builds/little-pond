@@ -50,7 +50,6 @@ export function voiceDetails(voice) {
   if (voice.localService === false) parts.push('online: never used');
   else if (!(voice.lang || '').toLowerCase().startsWith('en')) parts.push('not English');
   else if (scoreVoice(voice) < 0) parts.push('a novelty voice: never used');
-  else if (isSilent(voice)) parts.push('gave no sound here: skipped by automatic');
   return parts.join(' · ');
 }
 
@@ -63,23 +62,6 @@ export function chooseVoice(uri) {
   try { if (uri) localStorage.setItem(CHOSEN_KEY, uri); else localStorage.removeItem(CHOSEN_KEY); } catch { /* storage is off */ }
 }
 
-// Voices that were asked to speak and never started. Some iPads list a voice
-// that gives no sound at all, so it is remembered here (by voiceURI) and the
-// automatic pick skips it from then on. A voice a grown-up chooses is still used.
-const SILENT_KEY = 'little-pond.silentVoices';
-export function silentVoices() {
-  try { return new Set(JSON.parse(localStorage.getItem(SILENT_KEY) || '[]')); } catch { return new Set(); }
-}
-export function markSilent(uri) {
-  if (!uri) return;
-  const all = silentVoices();
-  all.add(uri);
-  try { localStorage.setItem(SILENT_KEY, JSON.stringify([...all])); } catch { /* storage is off: skipped until the app closes */ }
-  sessionSilent.add(uri);
-}
-const sessionSilent = new Set(); // also kept here, for when storage is off
-const isSilent = (voice) => sessionSilent.has(voice.voiceURI) || silentVoices().has(voice.voiceURI);
-
 /**
  * The best voice in a list (from speechSynthesis.getVoices()), or null to
  * use the device's default. A voice a grown-up chose (`chosen`, its
@@ -88,20 +70,14 @@ const isSilent = (voice) => sessionSilent.has(voice.voiceURI) || silentVoices().
 export function pickVoice(voices, chosen = null) {
   const picked = chosen && voices.find((voice) => voice.voiceURI === chosen);
   if (picked && scoreVoice(picked) >= 0) return picked;
-  const best = (skip) => {
-    let found = null;
-    let foundScore = 0;
-    for (const voice of voices) {
-      const score = scoreVoice(voice);
-      if (score > foundScore && !(skip && isSilent(voice))) [found, foundScore] = [voice, score];
-    }
-    return found;
-  };
-  return best(true) ?? best(false); // if every voice was silent once, try them again rather than none
+  let best = null;
+  let bestScore = 0;
+  for (const voice of voices) {
+    const score = scoreVoice(voice);
+    if (score > bestScore) [best, bestScore] = [voice, score];
+  }
+  return best;
 }
-
-/** How long a line may take to start before its voice counts as silent. */
-export const START_WAIT = 1200; // under sayTime's shortest backstop (1500), so a game still waits for the second try
 
 /** The usable voices in a list, best first: the choices offered on the grown-up page. */
 export const goodVoices = (voices) => voices.filter((voice) => scoreVoice(voice) >= 0)
@@ -137,31 +113,17 @@ export const sayTime = (parts) => 1500 + parts.reduce((ms, { text, rate }) => ms
  * settles when the last part has been said (or stopped), so a game can
  * wait for a line to finish before moving on.
  */
-export function say(parts, retried = false) {
+export function say(parts) {
   return new Promise((resolve) => {
     try {
       const synth = window.speechSynthesis;
       // Only stop what is playing: on some iPhones, stopping when nothing
       // plays can swallow the next line too.
       if (synth.speaking || synth.pending) synth.cancel();
-      const chosen = chosenVoice();
-      const voice = pickVoice(synth.getVoices(), chosen);
+      const voice = pickVoice(synth.getVoices(), chosenVoice());
       const backstop = setTimeout(resolve, sayTime(parts));
-      // A voice the device lists but never speaks with: if the first line hasn't started in time,
-      // skip that voice from now on and say it all again with the next best one (once).
-      let started = false;
-      const auto = voice && voice.voiceURI !== chosen;
-      const watch = auto && !retried ? setTimeout(() => {
-        if (started || synth.speaking) return;
-        markSilent(voice.voiceURI);
-        clearTimeout(backstop);
-        synth.cancel();
-        talking.clear();
-        say(parts, true).then(resolve);
-      }, START_WAIT) : 0;
       parts.forEach(({ text, rate }, i) => {
         const speech = new SpeechSynthesisUtterance(text);
-        speech.onstart = () => { started = true; clearTimeout(watch); };
         speech.lang = voice ? voice.lang : 'en-US';
         if (voice) speech.voice = voice;
         speech.rate = rate;

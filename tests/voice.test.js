@@ -78,35 +78,3 @@ test('voiceKind and voiceDetails describe each voice in the full list', async ()
   assert.equal(voiceDetails(fred), 'en-US · a novelty voice: never used');
   assert.equal(voiceDetails(french), 'fr-FR · Compact · not English');
 });
-
-test('a voice that gave no sound is skipped by the automatic pick, but a chosen one is still used', async () => {
-  const { markSilent, pickVoice: pick, voiceDetails: details } = await import('../src/voice.js');
-  const ava = { name: 'Ava (Enhanced)', lang: 'en-US', localService: true, voiceURI: 'test.silent.ava' };
-  const samantha = { name: 'Samantha', lang: 'en-US', localService: true, voiceURI: 'test.silent.samantha' };
-  assert.equal(pick([ava, samantha]), ava);
-  markSilent(ava.voiceURI);
-  assert.equal(pick([ava, samantha]), samantha);
-  assert.equal(pick([ava, samantha], ava.voiceURI), ava, 'a voice the grown-up chose is used anyway');
-  assert.equal(pick([ava]), ava, 'when every voice was silent once, they are tried again');
-  assert.match(details(ava), /gave no sound here/);
-});
-
-test('say moves to the next best voice when the first one never starts', async () => {
-  const { say, START_WAIT } = await import('../src/voice.js');
-  const zoe = { name: 'Zoe (Enhanced)', lang: 'en-US', localService: true, voiceURI: 'test.mute.zoe' };
-  const tom = { name: 'Tom', lang: 'en-US', localService: true, voiceURI: 'test.mute.tom' };
-  const spoken = [];
-  globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
-  globalThis.window = { speechSynthesis: {
-    speaking: false, pending: false,
-    getVoices: () => [zoe, tom],
-    cancel() {},
-    speak(u) { spoken.push(u.voice.name); if (u.voice === tom) setTimeout(() => { u.onstart?.(); u.onend?.(); }, 5); },
-  } };
-  const started = Date.now();
-  await say([{ text: 'Hi!', rate: 1 }]);
-  assert.deepEqual(spoken, ['Zoe (Enhanced)', 'Tom']);
-  assert.ok(Date.now() - started >= START_WAIT - 50);
-  delete globalThis.window;
-  delete globalThis.SpeechSynthesisUtterance;
-});

@@ -49,3 +49,21 @@
   width: 56px;
   max-width: none;
 }
+
+/* A picked duckling in a crowd: its box is squeezed narrower than its picture,
+   so the ring goes round the picture instead, brought to the front and lifted
+   a little, so it shows which duckling was picked. */
+.grp-crowd .duckling.picked,
+.grp-pads .long-pad .duckling.picked {
+  position: relative;
+  z-index: 1;
+  outline: none;
+}
+
+.grp-crowd .duckling.picked img,
+.grp-pads .long-pad .duckling.picked img {
+  outline: 4px solid var(--star);
+  outline-offset: 2px;
+  border-radius: 16px;
+  transform: translateY(-4px);
+}

@@ -177,7 +177,8 @@ export function draggable(item, { targets, onDrop, canMove = () => true }) {
       unpick();
       drag.ghost = item.cloneNode(true);
       drag.ghost.classList.add('drag-ghost');
-      drag.ghost.style.width = `${item.offsetWidth}px`;
+      // As wide as the item, or as its picture when a crowd has squeezed the item narrower (Groups).
+      drag.ghost.style.width = `${Math.max(item.offsetWidth, item.firstElementChild?.offsetWidth ?? 0)}px`;
       // The copy sits outside the zoomed app, so it is told the zoom to look the size of what was picked up.
       drag.ghost.style.setProperty('--zoom', zoomOf(item));
       document.body.append(drag.ghost);

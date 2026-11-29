@@ -709,6 +709,9 @@ button {
   gap: 4px;
   margin: 8px 0 12px;
   font-weight: 800;
+  /* Only to look at. On iPad Safari a turned sticker inside the zoomed card
+     could catch the tap meant for the Home button below it. */
+  pointer-events: none;
 }
 
 .gift-picture {
@@ -1379,6 +1382,8 @@ button {
 
 /* The button on the end-of-game card: big enough for a small finger. */
 .done-card .button {
+  position: relative;
+  z-index: 1; /* above the sticker and its shadow */
   min-height: 64px;
   min-width: 160px;
   padding: 18px 24px;

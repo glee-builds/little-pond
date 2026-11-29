@@ -186,6 +186,16 @@ function finishGame(game, result) {
   if (!sticker) celebrate(); // with a gift, the stars fall when it's opened
 }
 
+// The card's button (Home or Next game) goes there by itself, so it works
+// even when the address already says where it goes (then the hash would
+// not change, and nothing would happen).
+document.getElementById('done-next').addEventListener('click', (event) => {
+  event.preventDefault();
+  const to = event.currentTarget.getAttribute('href');
+  if (location.hash === to || (to === '#' && !location.hash)) show();
+  else location.hash = to;
+});
+
 // ---------- Gifts and the sticker book ----------
 
 // A gift that hasn't been opened yet. If the player leaves the card without
@@ -515,7 +525,7 @@ function drawGrownUps() {
   ask.hidden = true;
   const startOver = button('plain-button gu-start-over', 'Start over…', () => { ask.hidden = false; startOver.hidden = true; });
   ask.append(
-    make('p', '', 'This clears the lily pads, the stickers, and this page on this phone. It can\'t be undone. Recorded sounds are kept.'),
+    make('p', '', 'This clears the lily pads, the stickers, and this page on this phone. It can\'t be undone.'),
     button('plain-button', 'Cancel', () => { ask.hidden = true; startOver.hidden = false; }),
     button('plain-button gu-reset', 'Yes, start over', () => {
       progressStore.save(progressStore.emptyProgress());

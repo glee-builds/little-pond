@@ -243,7 +243,8 @@ export function bank(count, pads, onMove) {
 
 // ---------- Playing the rounds ----------
 
-const PAUSE = 1400; // time to enjoy a right answer before the next round
+const PAUSE = 1400; // the least time to enjoy a right answer before the next round
+const LONGEST = 6000; // never wait longer than this for the voice to finish
 
 /**
  * Run a game's rounds in `container`. The game gives:
@@ -297,15 +298,18 @@ export function playRounds(container, puzzle, onDone, session, { prompt, check, 
     }
     busy = true;
     const words = showRight();
-    speak(correct ? `Yes! ${words}.` : `${words}.`);
+    // The next round starts once this line has been said, so its own line
+    // never cuts this one off ("Yes! 3 and 4 make 7" takes longer than PAUSE).
+    const said = speak(correct ? `Yes! ${words}.` : `${words}.`);
     const { round: at, tries, shown, status } = state;
     session.save?.({ round: at, tries, shown, status, misses });
-    setTimeout(() => {
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    Promise.all([wait(PAUSE), Promise.race([said, wait(LONGEST)])]).then(() => {
       if (state.status !== 'won') return start();
       dots.update(puzzle.rounds.length);
       container.classList.add('finished');
       onDone({ status: 'won', misses, helped: state.shown.length });
-    }, PAUSE);
+    });
   }
 
   start();

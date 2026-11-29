@@ -2,7 +2,7 @@
 //
 // A written word is shown in big letters, with pictures below. The player
 // reads the word and taps its picture. Tapping a letter plays its sound (a
-// grown-up's recording, src/sounds.js), so the word can be sounded out one
+// real voice's recording, src/sounds.js), so the word can be sounded out one
 // letter at a time; the word itself is never said until it is answered.
 // Level 1 uses three-letter words, level 2 four-letter words, and level 3
 // four- and five-letter words with 4 pictures. The longer words can all be

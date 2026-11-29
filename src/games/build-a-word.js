@@ -3,7 +3,7 @@
 // A picture is shown and the voice says its word ("sun"). Under it are
 // three boxes, one for each sound, and letter tiles below. The player
 // drags each tile to its box (or taps the tile, then the box). Picking a
-// tile up plays its sound (a grown-up's recording, src/sounds.js), and a
+// tile up plays its sound (a real voice's recording, src/sounds.js), and a
 // tile that lands in its box plays it again. Once every box is full, the
 // word is said. At level 1 the middle vowel is already in place (short
 // vowels are the hardest sounds to hear); at level 3 two extra tiles
@@ -14,7 +14,7 @@ import { createRandom } from '../seed.js';
 import { make, button } from '../ui.js';
 import { draggable, playRounds } from '../scene.js';
 import { speak } from '../voice.js';
-import { ENOUGH, loadWords, recorded, play } from '../sounds.js';
+import { LETTERS, loadWords, play } from '../sounds.js';
 
 export const meta = {
   title: 'Build a Word', kind: 'sounds', levels: 3, css: true,
@@ -32,10 +32,10 @@ const CLOSE = ['bp', 'dt', 'mn', 'ckqg', 'fv', 'szx', 'jg', 'lr', 'wr', 'ae', 'e
 const close = (a, b) => a === b || CLOSE.some((group) => group.includes(a) && group.includes(b));
 const PLAIN = [...'abcdefghijklmnoprstuvwz']; // no q, x, or y: not one plain sound
 
-/** Tiles that could be extras for `word`: recorded, and sounding unlike every letter in it. */
+/** Tiles that could be extras for `word`: has a sound, and sounding unlike every letter in it. */
 const extras = (word, letters) => PLAIN.filter((letter) => letters.includes(letter) && ![...word].some((own) => close(own, letter)));
 
-/** The words that can be built: three different letters, every one recorded, with enough extra tiles for the level. */
+/** The words that can be built: three different letters, every one with a sound, with enough extra tiles for the level. */
 export function usable(words, letters, level = 1) {
   const has = new Set(letters);
   // Left out: a word with a letter twice (mom), whose two tiles could go either way
@@ -44,8 +44,7 @@ export function usable(words, letters, level = 1) {
 }
 
 // What the app hands to generate (after the seed and level), and whether there is enough to play.
-export const data = async () => [await loadWords(), [...await recorded()]];
-export const available = async () => usable(...await data()).length >= ENOUGH;
+export const data = async () => [await loadWords(), Object.keys(LETTERS)];
 
 /**
  * The day's rounds: each is { word, picture, given, tiles }. `given` lists

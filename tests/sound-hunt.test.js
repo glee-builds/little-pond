@@ -10,7 +10,7 @@ import { everyDay, assertValid } from './helpers.js';
 
 const WORDS = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
 const ALL = [...'abcdefghijklmnopqrstuvwxyz'];
-const SOME = [...'abcdfghmnpst']; // a grown-up who has recorded only some sounds
+const SOME = [...'abcdfghmnpst']; // only some letters to choose from
 const LEVELS = [1, 2, 3];
 
 test('every day for two years, at every level, each round can be answered', () => {

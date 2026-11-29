@@ -17,4 +17,5 @@ export const NAMES = [
   'shapes-patterns',
   'slide',
   'sound-hunt',
+  'build-a-word',
 ];

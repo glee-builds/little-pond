@@ -4266,5 +4266,1245 @@
     ]
    }
   ]
+ },
+ {
+  "id": "pb-dot-runs",
+  "title": "Dot Runs Fast",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-dot-runs/01.jpg",
+    "text": "Dot the fawn could run very fast. \"I am the fastest in the whole forest!\" she said."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/02.jpg",
+    "text": "\"Race me!\" said Rabbit. Dot ran past Rabbit in one big jump."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/03.jpg",
+    "text": "\"Race me!\" said Elephant. Dot ran past Elephant too."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/04.jpg",
+    "text": "Dot wanted to go even faster. She leaped right over the stream."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/05.jpg",
+    "text": "She dashed past the old wall without looking where she was going."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/06.jpg",
+    "text": "Bump! Dot tripped on a rock and fell down hard."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/07.jpg",
+    "text": "Her leg hurt. Dot could not run at all. She lay down and cried."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/08.jpg",
+    "text": "Monkey came by. He rubbed her sore leg gently."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/09.jpg",
+    "text": "Then Bear came. He picked Dot up and carried her all the way home."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/10.jpg",
+    "text": "Mama Deer was waiting. \"Who brought you home?\" she asked. \"My slow friends,\" said Dot."
+   },
+   {
+    "picture": "assets/books/pb-dot-runs/11.jpg",
+    "text": "Dot laughed with Mama. \"Running fast is fun,\" she said. \"But friends are even better.\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who carried Dot home?",
+    "say": "Bear carried Dot home",
+    "right": 8,
+    "wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "ask": "Which picture shows Dot falling down?",
+    "say": "Dot tripped and fell",
+    "right": 5,
+    "wrong": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-one-big-fish",
+  "title": "One Big Fish",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-one-big-fish/01.jpg",
+    "text": "Ravi woke up early and stretched. \"Today I will catch the biggest fish!\" he said."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/02.jpg",
+    "text": "His friend Sam came too. They both had long fishing rods."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/03.jpg",
+    "text": "Off they went to the pond, swinging their rods."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/04.jpg",
+    "text": "Their friend Mira called from behind a tree. \"Wait for me!\""
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/05.jpg",
+    "text": "Mira and her cat ran up. \"Can we come?\" \"Only if you are quiet,\" said the boys."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/06.jpg",
+    "text": "So Mira and her cat tiptoed along behind them."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/07.jpg",
+    "text": "The boys sat on a big rock and dropped their lines into the water."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/08.jpg",
+    "text": "A huge fish swam by. Both lines pulled tight! \"Look!\" shouted Mira."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/09.jpg",
+    "text": "\"My fish!\" shouted Ravi. \"No, MY fish!\" shouted Sam."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/10.jpg",
+    "text": "Ravi pulled hard. Sam pulled even harder."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/11.jpg",
+    "text": "Snap! Both rods broke, and the boys fell flat on their backs."
+   },
+   {
+    "picture": "assets/books/pb-one-big-fish/12.jpg",
+    "text": "Down in the water, the big fish swam away with both strings. \"Next time,\" said Mira, \"share!\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Which picture shows the boys fighting over the fish?",
+    "say": "They both shouted, my fish",
+    "right": 8,
+    "wrong": [
+     1,
+     6
+    ]
+   },
+   {
+    "ask": "What happened to the fishing rods?",
+    "say": "Both rods broke",
+    "right": 10,
+    "wrong": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-where-is-pip",
+  "title": "Where Is Pip?",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-where-is-pip/01.jpg",
+    "text": "It was night on the farm. The cows, the pigs and the hens were all asleep."
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/02.jpg",
+    "text": "Inky the dog woke up. Her puppy, Pip, was not in his bed!"
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/03.jpg",
+    "text": "Inky ran out under the big round moon. \"Pip! Where are you?\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/04.jpg",
+    "text": "\"Firefly, have you seen my puppy?\" \"No,\" said Firefly, \"but I will light the way.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/05.jpg",
+    "text": "\"Bat, have you seen my puppy?\" \"No,\" said Bat, \"but I will fly up and look.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/06.jpg",
+    "text": "\"Fox, have you seen my puppy?\" \"No,\" said Fox, \"but I will sniff for him.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/07.jpg",
+    "text": "\"Owl, have you seen my puppy?\" \"No,\" said Owl, \"but I can see well in the dark.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/08.jpg",
+    "text": "\"Cricket, have you seen my puppy?\" \"Yes!\" sang Cricket. \"He is chasing moonbeams by the shed.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/09.jpg",
+    "text": "So all the night animals hurried to the shed together."
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/10.jpg",
+    "text": "There was Pip! Inky gave him a big hug. \"Never run off at night again.\""
+   },
+   {
+    "picture": "assets/books/pb-where-is-pip/11.jpg",
+    "text": "Then Inky and Pip curled up under their blanket and went to sleep."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who knew where Pip was?",
+    "say": "Cricket knew where Pip was",
+    "right": 7,
+    "wrong": [
+     3,
+     4
+    ]
+   },
+   {
+    "ask": "Which picture shows Inky asking Bat?",
+    "say": "Inky asked Bat",
+    "right": 4,
+    "wrong": [
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-wake-up-bruno",
+  "title": "Wake Up, Bruno!",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-wake-up-bruno/01.jpg",
+    "text": "Bruno the donkey loved to sleep. Every morning he slept and slept."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/02.jpg",
+    "text": "\"Moo! Wake up, Bruno! Today is the fair!\" said Cow. But Bruno slept on."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/03.jpg",
+    "text": "\"Woof! Woof! Wake up!\" barked Dog. Bruno yawned and shut his eyes again."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/04.jpg",
+    "text": "Rooster hopped on top of him. \"Cock-a-doodle-doo!\" But Bruno just snored."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/05.jpg",
+    "text": "Crow sat on his back. \"Caw! Caw!\" Bruno did not move at all."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/06.jpg",
+    "text": "Then a tiny fly landed on Bruno's nose. Tickle, tickle, tickle..."
+   },
+   {
+    "picture": "assets/books/pb-wake-up-bruno/07.jpg",
+    "text": "\"Achoo!\" Bruno sneezed so hard that he woke right up. \"Thank you, Fly! Now let's go to the fair!\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who woke Bruno up?",
+    "say": "The little fly woke Bruno up",
+    "right": 5,
+    "wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "ask": "Which picture shows Rooster trying to wake Bruno?",
+    "say": "Rooster crowed on top of Bruno",
+    "right": 3,
+    "wrong": [
+     1,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-elephant-hops",
+  "title": "Elephant Tries to Hop",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-elephant-hops/01.jpg",
+    "text": "Gumbo the elephant was resting. His friend Hoppy the rabbit sat on his back."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/02.jpg",
+    "text": "\"Watch me!\" said Hoppy. \"I can hop higher than anyone.\""
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/03.jpg",
+    "text": "Hoppy hopped right over Gumbo's back. \"Now you try!\""
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/04.jpg",
+    "text": "Gumbo stood up. \"Elephants don't hop,\" he said. \"Just try!\" said Hoppy."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/05.jpg",
+    "text": "\"Hop over there, by the coconut trees,\" said Hoppy."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/06.jpg",
+    "text": "Gumbo jumped. THUMP! The whole ground shook."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/07.jpg",
+    "text": "The trees shook too. Down fell the coconuts: bonk, bonk, bonk!"
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/08.jpg",
+    "text": "\"Run!\" Gumbo ran away from the falling coconuts."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/09.jpg",
+    "text": "But one coconut landed with a crash, right next to Hoppy."
+   },
+   {
+    "picture": "assets/books/pb-elephant-hops/10.jpg",
+    "text": "Hoppy was dizzy but fine. \"Hopping is for rabbits,\" he said. \"And stomping is for elephants!\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What fell from the trees?",
+    "say": "Coconuts fell from the trees",
+    "right": 6,
+    "wrong": [
+     0,
+     2
+    ]
+   },
+   {
+    "ask": "Which picture shows Hoppy hopping over Gumbo?",
+    "say": "Hoppy hopped over Gumbo",
+    "right": 2,
+    "wrong": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-lost-kite",
+  "title": "The Lost Kite",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-lost-kite/01.jpg",
+    "text": "Bun the rabbit had a new kite. It flew up, up, up."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/02.jpg",
+    "text": "Whoosh! The wind pulled it away, into a tall mango tree."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/03.jpg",
+    "text": "Two children saw the kite. \"Let's get it down!\""
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/04.jpg",
+    "text": "They poked it with a long stick. Down fell mangoes, but not the kite."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/05.jpg",
+    "text": "So the children sat down and ate the mangoes instead."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/06.jpg",
+    "text": "A mother bird looked at the kite by her nest. \"That is not a leaf,\" she said."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/07.jpg",
+    "text": "She tugged the string with her beak, and the kite floated free."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/08.jpg",
+    "text": "It came down right where Bun was waiting! Bun jumped for joy."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/09.jpg",
+    "text": "But Bun jumped too hard. He landed on the kite, and it tore."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/10.jpg",
+    "text": "Bun sat by the torn kite and cried."
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/11.jpg",
+    "text": "Mama Rabbit gave him a hug. \"We can fix it together.\""
+   },
+   {
+    "picture": "assets/books/pb-lost-kite/12.jpg",
+    "text": "They patched and tied, and soon Bun's kite was flying again."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who got the kite out of the tree?",
+    "say": "The mother bird pulled it free",
+    "right": 6,
+    "wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "ask": "Which picture shows the children eating mangoes?",
+    "say": "The children ate the mangoes",
+    "right": 4,
+    "wrong": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-waiting-for-rain",
+  "title": "Waiting for Rain",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-waiting-for-rain/01.jpg",
+    "text": "Grandma gave Leo a red raincoat. \"Can I wear it outside?\" \"When it rains,\" said Grandma."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/02.jpg",
+    "text": "Leo wore it around the house all day anyway."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/03.jpg",
+    "text": "On Monday the sun was shining. No rain."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/04.jpg",
+    "text": "On Tuesday Leo and Grandma looked out of the window. Still no rain."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/05.jpg",
+    "text": "On Wednesday Leo sat on the step and waited and waited."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/06.jpg",
+    "text": "That night he dreamed he flew up to the clouds. \"Please rain!\" he said."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/07.jpg",
+    "text": "On Thursday dark clouds came. The peacock danced. Leo ran for his coat."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/08.jpg",
+    "text": "Drip, drop, splash! The rain came at last. A frog and a snail came out to play."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/09.jpg",
+    "text": "Leo jumped in every puddle with the frog."
+   },
+   {
+    "picture": "assets/books/pb-waiting-for-rain/10.jpg",
+    "text": "He had so much fun that he left his raincoat behind! His sister ran out with it, laughing."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Which picture shows Leo dreaming in the clouds?",
+    "say": "Leo dreamed he flew to the clouds",
+    "right": 5,
+    "wrong": [
+     2,
+     4
+    ]
+   },
+   {
+    "ask": "Who danced when the clouds came?",
+    "say": "The peacock danced",
+    "right": 6,
+    "wrong": [
+     3,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-crows-song",
+  "title": "Crow Finds His Voice",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-crows-song/01.jpg",
+    "text": "Every morning Koel sang a sweet song. Kaka the crow listened from his tree."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/02.jpg",
+    "text": "\"I wish I could sing like that,\" thought Kaka."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/03.jpg",
+    "text": "\"Will you teach me?\" he asked Koel. \"Of course,\" said Koel. \"Kuhoo, kuhoo!\""
+   },
+   {
+    "picture": "assets/books/pb-crows-song/04.jpg",
+    "text": "Kaka opened his beak. \"CAW!\" Koel covered her ears."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/05.jpg",
+    "text": "Then Kaka saw Peacock dancing in the rain. \"Maybe I can dance instead.\""
+   },
+   {
+    "picture": "assets/books/pb-crows-song/06.jpg",
+    "text": "Kaka hopped and flapped and tripped. He was no dancer."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/07.jpg",
+    "text": "Peacock spread his beautiful feathers. Kaka felt sad and small."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/08.jpg",
+    "text": "\"What am I good at?\" Kaka wondered."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/09.jpg",
+    "text": "Then he saw rice spilled by a house. Too much food for one crow!"
+   },
+   {
+    "picture": "assets/books/pb-crows-song/10.jpg",
+    "text": "\"CAW! CAW!\" he called, as loud as he could."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/11.jpg",
+    "text": "His friends heard him from far away and came flying."
+   },
+   {
+    "picture": "assets/books/pb-crows-song/12.jpg",
+    "text": "They all shared the rice. Kaka's loud caw was just right for calling friends."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What did Kaka find by the house?",
+    "say": "Kaka found rice by the house",
+    "right": 8,
+    "wrong": [
+     0,
+     4
+    ]
+   },
+   {
+    "ask": "Who tried to teach Kaka to sing?",
+    "say": "Koel tried to teach Kaka",
+    "right": 2,
+    "wrong": [
+     4,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-chikus-guava",
+  "title": "Chiku and the Guava",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-chikus-guava/01.jpg",
+    "text": "Chiku the sparrow found a ripe guava. She flew home with it in her beak."
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/02.jpg",
+    "text": "Oops! The guava fell, down into Farmer Bill's garden."
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/03.jpg",
+    "text": "A boy saw it land by the fence."
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/04.jpg",
+    "text": "\"Please give me my guava,\" said Chiku. \"No!\" said the farmer. \"It's in my garden now.\""
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/05.jpg",
+    "text": "\"Cow, please push the farmer.\" \"No,\" said Cow. \"I'm eating grass.\""
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/06.jpg",
+    "text": "\"Fisherman, please chase the cow.\" \"No,\" said the fisherman. \"I'm busy fishing.\""
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/07.jpg",
+    "text": "\"Rat, please nibble the fisherman's net.\" \"No,\" said Rat. \"I'm sleepy.\""
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/08.jpg",
+    "text": "\"Cat, please chase the rat.\" \"No,\" said Cat. \"I'm too lazy.\""
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/09.jpg",
+    "text": "Chiku thought and thought. Then she remembered her friend Ant."
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/10.jpg",
+    "text": "\"Ant, please nip the cat!\" \"Yes, I will,\" said Ant."
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/11.jpg",
+    "text": "Ant nipped Cat. Cat chased Rat. Rat ran at the fisherman. The fisherman ran at Cow. Cow ran at the farmer!"
+   },
+   {
+    "picture": "assets/books/pb-chikus-guava/12.jpg",
+    "text": "\"Stop!\" cried the farmer. \"Boy, give that sparrow her guava!\" And the smallest friend of all had saved the day."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who said yes to helping Chiku?",
+    "say": "Ant said yes",
+    "right": 9,
+    "wrong": [
+     4,
+     7
+    ]
+   },
+   {
+    "ask": "Which picture shows the guava falling?",
+    "say": "The guava fell from her beak",
+    "right": 1,
+    "wrong": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-up-up-up",
+  "title": "Up, Up, Up!",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-up-up-up/01.jpg",
+    "text": "Mo loved to climb. He climbed to the top of the slide."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/02.jpg",
+    "text": "He climbed onto his bed and bounced."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/03.jpg",
+    "text": "He climbed the stairs, one step at a time."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/04.jpg",
+    "text": "\"I can climb anything!\" said Mo from the top."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/05.jpg",
+    "text": "Then Mo saw his toy car, high up on the table."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/06.jpg",
+    "text": "He climbed onto a chair. Almost there!"
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/07.jpg",
+    "text": "Then he climbed onto the table and grabbed his car."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/08.jpg",
+    "text": "Mo looked down. The floor was very far away."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/09.jpg",
+    "text": "Mo felt scared. \"How do I get down?\""
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/10.jpg",
+    "text": "Dad came in. \"Climbing down is part of climbing,\" he said. \"Hold my hand.\""
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/11.jpg",
+    "text": "Slowly, Mo climbed down to the chair, then to the floor."
+   },
+   {
+    "picture": "assets/books/pb-up-up-up/12.jpg",
+    "text": "\"I can climb up AND down!\" said Mo, holding his car."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Where was Mo's toy car?",
+    "say": "The car was up on the table",
+    "right": 4,
+    "wrong": [
+     0,
+     2
+    ]
+   },
+   {
+    "ask": "Who helped Mo get down?",
+    "say": "Dad helped Mo get down",
+    "right": 9,
+    "wrong": [
+     3,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-mouse-hunt",
+  "title": "The Mouse Hunt",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-mouse-hunt/01.jpg",
+    "text": "Granny was knitting when she saw it. \"Eek! A mouse in the house!\""
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/02.jpg",
+    "text": "Granny rolled up a newspaper. But the mouse ran right up her back!"
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/03.jpg",
+    "text": "Mom and Dad jumped up. \"Where is it?\""
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/04.jpg",
+    "text": "Jojo and the cat tried to catch it. The mouse ran under the sheet."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/05.jpg",
+    "text": "Mom chased it with a broom. Swish! She missed."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/06.jpg",
+    "text": "The mouse ran over the cushions and round the table."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/07.jpg",
+    "text": "It was too quick for everyone."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/08.jpg",
+    "text": "The whole family looked under the bed. No mouse."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/09.jpg",
+    "text": "\"There it is!\" shouted Dad."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/10.jpg",
+    "text": "All the noise woke Baby up. Baby saw the mouse and crawled after it."
+   },
+   {
+    "picture": "assets/books/pb-mouse-hunt/11.jpg",
+    "text": "Baby giggled and reached out. The mouse squeaked and ran out of the door. The bravest one in the house was Baby!"
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who chased the mouse with a broom?",
+    "say": "Mom chased it with a broom",
+    "right": 4,
+    "wrong": [
+     0,
+     3
+    ]
+   },
+   {
+    "ask": "Who made the mouse run away?",
+    "say": "Baby made the mouse run away",
+    "right": 10,
+    "wrong": [
+     2,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-under-my-bed",
+  "title": "Something Under the Bed",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-under-my-bed/01.jpg",
+    "text": "Aunt Rosa gave Kiki a new coat. It had stripes, just like a tiger."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/02.jpg",
+    "text": "Kiki played tiger all day long. \"Grrr!\""
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/03.jpg",
+    "text": "At bedtime Kiki dropped the coat on the floor and climbed into bed."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/04.jpg",
+    "text": "In the dark, two yellow eyes shone under the bed!"
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/05.jpg",
+    "text": "Kiki sat up. \"There is a tiger under my bed!\""
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/06.jpg",
+    "text": "Kiki hid under the blanket and peeked out. Something stripy was there."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/07.jpg",
+    "text": "\"Mom!\" called Kiki. Mom came in and turned on the light."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/08.jpg",
+    "text": "Mom got down and looked under the bed."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/09.jpg",
+    "text": "She pulled something out. It was the stripy coat! Its shiny buttons looked like eyes."
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/10.jpg",
+    "text": "Kiki laughed and hugged Mom. \"My tiger was just my coat!\""
+   },
+   {
+    "picture": "assets/books/pb-under-my-bed/11.jpg",
+    "text": "Then Kiki snuggled down and slept, warm and safe."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What was really under the bed?",
+    "say": "It was Kiki's stripy coat",
+    "right": 8,
+    "wrong": [
+     5,
+     6
+    ]
+   },
+   {
+    "ask": "Which picture shows Kiki hiding under the blanket?",
+    "say": "Kiki hid under the blanket",
+    "right": 5,
+    "wrong": [
+     4,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-manta-home",
+  "title": "Nila Finds Her Way Home",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-manta-home/01.jpg",
+    "text": "Nila the manta ray lived in the deep blue sea."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/02.jpg",
+    "text": "She liked to swim with the little fish under the big ships."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/03.jpg",
+    "text": "One night a storm came. Huge waves pushed Nila far away."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/04.jpg",
+    "text": "When the storm was over, Nila was lost. Nothing looked like home."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/05.jpg",
+    "text": "Then she saw a light shining over the dark water."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/06.jpg",
+    "text": "It was a lighthouse! Its bright light showed her the way."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/07.jpg",
+    "text": "In the morning Nila saw the island near her home."
+   },
+   {
+    "picture": "assets/books/pb-manta-home/08.jpg",
+    "text": "She swam and swam, all the way home to the deep blue sea."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What showed Nila the way home?",
+    "say": "The lighthouse showed the way",
+    "right": 5,
+    "wrong": [
+     0,
+     2
+    ]
+   },
+   {
+    "ask": "Which picture shows the storm?",
+    "say": "Big waves in the storm",
+    "right": 2,
+    "wrong": [
+     1,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-bear-and-baby",
+  "title": "Bear and the Crying Baby",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-bear-and-baby/01.jpg",
+    "text": "Baby was crying. \"Waah! Waah!\""
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/02.jpg",
+    "text": "Big Bear came to help. \"There, there,\" he said. But Baby cried louder."
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/03.jpg",
+    "text": "Bear sang a song. \"La la la!\" But Baby kept on crying."
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/04.jpg",
+    "text": "Bear made a funny face and threw his lunch in the air. Baby still cried."
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/05.jpg",
+    "text": "Then a little ladybug landed by Baby's toes. Baby stopped crying and looked."
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/06.jpg",
+    "text": "The ladybug crawled up. It tickled! Baby laughed and laughed."
+   },
+   {
+    "picture": "assets/books/pb-bear-and-baby/07.jpg",
+    "text": "Bear laughed too. \"I tried so hard,\" he said, \"and a tiny bug did it!\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What made Baby stop crying?",
+    "say": "A little ladybug",
+    "right": 4,
+    "wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "ask": "Which picture shows Bear singing?",
+    "say": "Bear sang a song",
+    "right": 2,
+    "wrong": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-birthday-wish",
+  "title": "The Birthday Wish",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-birthday-wish/01.jpg",
+    "text": "It was Bobo the bear's birthday. His friend Zoe made him a cake."
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/02.jpg",
+    "text": "\"Make a wish!\" said Zoe. Bobo wished for rain, to make the berries grow. Then he blew out the candles."
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/03.jpg",
+    "text": "At once, dark clouds came. It began to rain."
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/04.jpg",
+    "text": "It rained and rained. Then fish began to fall from the sky!"
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/05.jpg",
+    "text": "The water rose higher and higher. Zoe was scared."
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/06.jpg",
+    "text": "Bobo lifted Zoe onto his shoulders and carried her through the water."
+   },
+   {
+    "picture": "assets/books/pb-birthday-wish/07.jpg",
+    "text": "Soon the sun came out. \"Next year,\" said Zoe, \"please wish for just a little rain.\""
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who carried Zoe through the water?",
+    "say": "Bobo carried Zoe",
+    "right": 5,
+    "wrong": [
+     0,
+     4
+    ]
+   },
+   {
+    "ask": "Which picture shows Bobo blowing out the candles?",
+    "say": "Bobo made a wish",
+    "right": 1,
+    "wrong": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-hyena-flies",
+  "title": "Hyena Wants to Fly",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-hyena-flies/01.jpg",
+    "text": "Hyena watched Crow sitting high up on a branch."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/02.jpg",
+    "text": "Crow flew up into the sky. \"I wish I could fly,\" said Hyena."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/03.jpg",
+    "text": "\"Please, Crow, teach me to fly,\" begged Hyena. \"I will give you my best bone.\""
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/04.jpg",
+    "text": "So the crows stuck black feathers on Hyena. Hyena flapped and flapped."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/05.jpg",
+    "text": "Crow grabbed Hyena's nose and pulled him into the air."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/06.jpg",
+    "text": "Up, up they went! \"I'm flying!\" shouted Hyena. \"Now let go!\""
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/07.jpg",
+    "text": "So Crow let go. The feathers fell off, one by one."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/08.jpg",
+    "text": "Down, down fell Hyena."
+   },
+   {
+    "picture": "assets/books/pb-hyena-flies/09.jpg",
+    "text": "BUMP! Hyena landed on the ground. From then on, he was happy to walk."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Who pulled Hyena into the sky?",
+    "say": "Crow pulled Hyena up",
+    "right": 4,
+    "wrong": [
+     0,
+     7
+    ]
+   },
+   {
+    "ask": "Which picture shows Hyena landing on the ground?",
+    "say": "Hyena landed with a bump",
+    "right": 8,
+    "wrong": [
+     1,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-asha-and-mitu",
+  "title": "Asha and Mitu",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-asha-and-mitu/01.jpg",
+    "text": "Papa brought home a green parrot in a cage. Asha was so happy!"
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/02.jpg",
+    "text": "\"I'll call you Mitu,\" said Asha. \"Say hello, Mitu!\" Mitu said nothing."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/03.jpg",
+    "text": "Asha tried every day. \"Hello! Hello!\" Mitu just looked out of the window."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/04.jpg",
+    "text": "Mitu would not eat and would not play. Mitu looked sad."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/05.jpg",
+    "text": "Asha brought her best toys. Mitu only flapped at the bars."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/06.jpg",
+    "text": "One day Mitu tried to squeeze out. Asha understood. \"You want to fly, don't you?\""
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/07.jpg",
+    "text": "Asha carried the cage to the window and opened the little door."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/08.jpg",
+    "text": "Mitu stepped out and flew."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/09.jpg",
+    "text": "Up, up into the sky. \"Hello!\" called Mitu at last."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/10.jpg",
+    "text": "Mitu joined the other parrots in the big tree."
+   },
+   {
+    "picture": "assets/books/pb-asha-and-mitu/11.jpg",
+    "text": "Now Asha runs to the park every day, to hear her friend say hello."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "Where did Mitu go?",
+    "say": "Mitu flew to the other parrots",
+    "right": 9,
+    "wrong": [
+     0,
+     1
+    ]
+   },
+   {
+    "ask": "Which picture shows Asha opening the cage?",
+    "say": "Asha opened the cage",
+    "right": 6,
+    "wrong": [
+     1,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pb-puff-dragon",
+  "title": "Puff the Dragon",
+  "source": "Little Pond",
+  "credit": "Story and pictures made for Little Pond.",
+  "pages": [
+   {
+    "picture": "assets/books/pb-puff-dragon/01.jpg",
+    "text": "Puff the dragon loved mangoes. She ate them all day long."
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/02.jpg",
+    "text": "But when Puff breathed out, there was no fire. Just a soft yellow cloud."
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/03.jpg",
+    "text": "Puff joined the Big Dragon Contest. Her yellow cloud floated over the judges."
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/04.jpg",
+    "text": "Green Dragon laughed. \"That's not fire! Real dragons blow fire.\""
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/05.jpg",
+    "text": "Puff tried again and again. Only yellow clouds came out."
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/06.jpg",
+    "text": "Puff sat down and cried. \"I want to blow real fire.\""
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/07.jpg",
+    "text": "Along came the Chilli Monster. \"Eat my red-hot chillies,\" he said. \"Then you will blow fire!\""
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/08.jpg",
+    "text": "Puff ate a chilli. Her mouth burned! Her eyes watered!"
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/09.jpg",
+    "text": "She blew, and out came thick grey smoke. Cough, cough! Everyone ran."
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/10.jpg",
+    "text": "Green Dragon fell right over. \"Yuck! Bring back the yellow clouds!\""
+   },
+   {
+    "picture": "assets/books/pb-puff-dragon/11.jpg",
+    "text": "So Puff ate a sweet mango and blew the biggest golden cloud of all. Everyone cheered."
+   }
+  ],
+  "questions": [
+   {
+    "ask": "What made Puff blow grey smoke?",
+    "say": "The red-hot chillies",
+    "right": 7,
+    "wrong": [
+     0,
+     10
+    ]
+   },
+   {
+    "ask": "Which picture shows Puff crying?",
+    "say": "Puff sat down and cried",
+    "right": 5,
+    "wrong": [
+     1,
+     4
+    ]
+   }
+  ]
  }
 ]

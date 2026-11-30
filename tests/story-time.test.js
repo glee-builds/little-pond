@@ -16,7 +16,8 @@ test('every book is well formed: its own pictures, a credit, and 2 questions ans
   assert.equal(new Set(BOOKS.map(({ id }) => id)).size, BOOKS.length, 'a book id comes twice');
   for (const { id, title, credit, pages, questions } of BOOKS) {
     assert.ok(title, `${id}: no title`);
-    assert.match(credit ?? '', /CC BY/, `${id}: no credit with its license`);
+    // A borrowed book names its license; a book made for the app says so.
+    assert.match(credit ?? '', /CC BY|^Story and pictures made for Little Pond\.$/, `${id}: no credit with its license`);
     assert.ok(pages.length >= MIN_PAGES, `${id}: only ${pages.length} pages`);
     assert.equal(new Set(pages.map(({ picture }) => picture)).size, pages.length, `${id}: two pages share a picture`);
     for (const { picture, text } of pages) {

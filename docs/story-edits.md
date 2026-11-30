@@ -500,3 +500,7 @@ The owner found that many books "don't seem like they follow good story structur
 #### My Friend Coco
 
 - p2: `After putting him down, my uncle turned to me and asked, "What name will you give him?" I looked at my puppy, and said, "Coco." My uncle was surprised. He asked, "Why do you call him Coco?" I said, "Because he looks like cocoa."` → `My uncle asked, "What name will you give him?" I looked at my puppy and said, "Coco, because he looks like cocoa."`
+
+## Books made for Little Pond
+
+The 18 books with ids starting `pb-` are not imported. Their words and pictures were made for this app (2026-11-30) and approved by the owner, so they have no source changes to list. Three names were changed before approval so no two books share a name: Bobo (The Birthday Wish), Nila (Nila Finds Her Way Home), Jojo (The Mouse Hunt).

@@ -10,7 +10,8 @@
 // and in what order.
 //
 // The books are in data/stories.json: real picture books with an open
-// license (Book Dash and African Storybook), credited on the grown-up page.
+// license (Book Dash and African Storybook), credited on the grown-up page,
+// and 18 books written and drawn for Little Pond (ids starting pb-).
 // Their pictures are in assets/books/. Each day gets the next book from a
 // fixed shuffled order (dealForDay), so no book comes back until every
 // other book has been read.

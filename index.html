@@ -6,21 +6,21 @@
   <meta name="theme-color" content="#fff7ec">
   <!-- Always light: the app does not follow the phone's dark mode (styles.css). -->
   <meta name="color-scheme" content="light">
-  <title>Little Pond</title>
+  <title>Duck Pond</title>
   <!-- Home-screen app: name, icon, and colors (see manifest.webmanifest). -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Little Pond">
+  <meta name="apple-mobile-web-app-title" content="Duck Pond">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <!-- Splash: shown while the app starts. It fades out by itself (styles.css). -->
   <div id="splash" class="splash" aria-hidden="true">
     <img class="splash-duck" src="assets/duck.svg" alt="">
-    <p class="splash-name">Little Pond</p>
+    <p class="splash-name">Duck Pond</p>
   </div>
   <script>
     // The splash shows once each time the app is opened, not on every page
@@ -36,7 +36,7 @@
     <!-- Home: the pond and today's games. Filled in by src/app.js. -->
     <section id="home" class="view">
       <header class="top home-top">
-        <h1 class="brand"><img class="brand-duck" src="assets/duck.svg" alt="">Little Pond</h1>
+        <h1 class="brand"><img class="brand-duck" src="assets/duck.svg" alt="">Duck Pond</h1>
         <!-- The pond: one lily pad per day played. -->
         <div class="pond" id="pond" role="img"></div>
         <p class="pond-caption" id="pond-caption"></p>
@@ -97,9 +97,9 @@
   <!-- Falling stars at the end of a game. -->
   <div id="confetti" class="confetti" aria-hidden="true"></div>
 
-  <noscript>Little Pond needs JavaScript turned on.</noscript>
+  <noscript>Duck Pond needs JavaScript turned on.</noscript>
   <p id="load-problem" class="load-problem" role="alert" hidden>
-    Little Pond didn't finish loading. Close it and open it again.
+    Duck Pond didn't finish loading. Close it and open it again.
   </p>
   <script type="module" src="src/app.js"></script>
   <script>

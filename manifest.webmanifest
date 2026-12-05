@@ -1,6 +1,6 @@
 {
-  "name": "Little Pond",
-  "short_name": "Little Pond",
+  "name": "Duck Pond",
+  "short_name": "Duck Pond",
   "description": "Spoken, tap-and-drag number games for a young pre-reader.",
   "start_url": "./",
   "scope": "./",

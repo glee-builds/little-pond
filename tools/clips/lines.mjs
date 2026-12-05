@@ -1,4 +1,4 @@
-// lines.mjs: list every sentence Little Pond says, for Heart's recordings.
+// lines.mjs: list every sentence Duck Pond says, for Heart's recordings.
 //
 // It opens the app in headless Chrome and, for every game, level, and day
 // of two years, draws each round and asks it for its lines: the spoken

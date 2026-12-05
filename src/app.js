@@ -541,7 +541,7 @@ function drawGrownUps() {
 // a button to hear it, and how to get a more natural one. Apple's better
 // voices are free but must be downloaded once in Settings.
 const TRY_LINE = 'Hi! Put 3 ducklings on each pad.';
-const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then come back and look for it under "Every voice on this device". If it isn\'t there, close Little Pond fully (swipe it away) and open it again.';
+const VOICE_STEPS = 'For a more natural voice: open Settings, then Accessibility, Spoken Content (Read & Speak on newer versions), Voices, English. Pick a voice marked Premium or Enhanced (Ava or Zoe sound friendly) and download it. Then come back and look for it under "Every voice on this device". If it isn\'t there, close Duck Pond fully (swipe it away) and open it again.';
 const SAMPLE_LINE = 'Hi! I could read the games to you.';
 
 /** Say a short line with exactly this voice, without choosing it. */

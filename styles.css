@@ -1522,3 +1522,14 @@ button {
   display: grid;
   align-content: center;
 }
+
+/* Sync between devices: the code, its status, and the buttons. */
+.gu-sync { display: grid; gap: 10px; justify-items: start; }
+.gu-sync p { margin: 0; }
+.gu-sync-code { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.02em; padding: 8px 12px; border: 2px dashed var(--border); border-radius: 12px; }
+.gu-sync-status { color: var(--muted); }
+.gu-sync-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.gu-sync-enter { justify-self: stretch; }
+.gu-sync-summary { padding: 20px 0; font-weight: 800; cursor: pointer; }
+.gu-sync-enter > * + * { margin-top: 10px; }
+.gu-sync-field { min-height: 64px; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.2rem; padding: 0 12px; border: 2px solid var(--border); border-radius: 12px; }

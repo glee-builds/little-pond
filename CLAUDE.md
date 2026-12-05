@@ -13,7 +13,7 @@ Shared rules for all coding projects are in `../CLAUDE.md`, and they apply here.
 - **Code:** plain HTML, CSS, and JavaScript ES modules. No framework, no build step, no npm packages.
 - **Repo:** public, named `little-pond`. Players see "Duck Pond" (renamed from Little Pond on 2026-12-05; storage keys and cache names keep `little-pond` so saved progress carries over).
 - **Hosting:** GitHub Pages from the root of `main`. Installable to the home screen; works offline (`sw.js`).
-- **Data:** progress in `localStorage` under `little-pond.progress`. One player, no accounts.
+- **Data:** progress in `localStorage` under `little-pond.progress`. One player, no accounts. Optional sync (`src/sync.js`, off until a grown-up turns it on on the grown-up page) keeps a copy on the family's own sync service (a Cloudflare Worker in the private `pond-sync` repo), keyed by a four-word code; `mergeProgress` in `src/progress.js` puts two devices' progress together so nothing is lost. A new field in progress needs a rule there (and a test in `tests/merge.test.js`). The service is the app's only request off the device.
 - **Testing:** Node's built-in test runner (`node --test`), one test file per game, checking every day for two years at every level. `tests/fresh.test.js` fails if any game gives the same day of rounds twice within 60 days (the owner's rule: 60 days of fresh content); a new sound game adds its data there. `node tests/screens.mjs` opens every screen in headless Chrome at phone size, plays each game, checks that every round of every level fits, and checks it works offline; add a file for each new game to `tests/plays/`. GitHub Actions runs both on every pull request.
 - **Shared with Lily Pad:** files copied from `../kids-puzzles` and trimmed (seed, progress, stickers, voice, pond, rounds, the service worker). Two repos with no build step cannot share files, so a fix in one is copied to the other by hand.
 - **Game modules:** each game is one file in `src/games/` that exports `meta` (`{ title, kind, levels, css, art }`: its name, its group, how many levels, whether it has its own `.css` file beside it, and the picture on its card), `generate(seed, level)`, `check(round, answer)`, `verify(puzzle)` (which returns `{ ok, problems }`), and `render(container, puzzle, onDone, session)`. A game registers itself: add its name to `NAMES` in `src/games/index.js`, and its files to `FILES` in `sw.js`. Nothing in `src/app.js` changes.
@@ -66,6 +66,7 @@ src/games/index.js  the list of games (the 10 in NAMES)
 src/mix.js          makes one game from the rounds of its parts
 src/sounds.js       playing letter sounds; the word list
 src/today.js        which games make up today's set
+src/sync.js         sync between devices: the code, and sending progress to the family's sync service
 src/voice.js        saying lines aloud: Heart's recordings, or the device's own voice
 src/clips.js        Heart: which clips a line needs, and playing them
 src/ui.js           small helpers (make, button, wiggle, round dots, plural, range)

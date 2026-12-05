@@ -1,5 +1,5 @@
 /* Colors live here as variables so every screen uses the same palette.
-   They match Lily Pad's light colors. Little Pond is always light: it does
+   They match Lily Pad's light colors. Duck Pond is always light: it does
    not follow the phone's dark mode. */
 :root {
   color-scheme: light;
@@ -1008,7 +1008,7 @@ button {
   }
 }
 
-/* ---------- Little Pond's own pieces ---------- */
+/* ---------- Duck Pond's own pieces ---------- */
 
 /* A plain link on the home screen (the sticker book, back to today). */
 .text-link {

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" role="img" aria-label="Little Pond duckling">
-  <!-- Little Pond's duckling: drawn for this app, in the style of Lily Pad's frog. Fixed colors so it looks the same in light and dark mode. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" role="img" aria-label="Duck Pond duckling">
+  <!-- Duck Pond's duckling: drawn for this app, in the style of Lily Pad's frog. Fixed colors so it looks the same in light and dark mode. -->
   <ellipse cx="33" cy="87" rx="12" ry="4.5" fill="#f08a3c"/>
   <ellipse cx="67" cy="87" rx="12" ry="4.5" fill="#f08a3c"/>
   <ellipse cx="45" cy="7" rx="4.5" ry="6.5" fill="#ffd84d" transform="rotate(-22 45 7)"/>

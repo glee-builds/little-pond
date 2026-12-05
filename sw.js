@@ -37,6 +37,7 @@ const FILES = [
   'src/pond.js',
   'src/mix.js',
   'src/progress.js',
+  'src/sync.js',
   'src/rounds.js',
   'src/scene.js',
   'src/seed.js',

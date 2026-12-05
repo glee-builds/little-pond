@@ -13,9 +13,29 @@ import { todaysSet } from './today.js';
 import { NAMES } from './games/index.js';
 import { speak, say, unlockVoice, voiceMissing, deviceVoices, goodVoices, pickVoice, isBetter, chosenVoice, chooseVoice, voiceDetails, scoreVoice, canSpeak } from './voice.js';
 import { heartOn, setHeartOn } from './clips.js';
+import { createSync, cleanCode } from './sync.js';
 
 const today = dateKey();
 let progress = progressStore.load();
+
+// Sync (src/sync.js): off until a grown-up turns it on. Then progress is kept the
+// same on every device with the same code, and comes back if the app is deleted.
+const sync = createSync({
+  app: 'little-pond',
+  key: 'little-pond.sync',
+  read: () => progress,
+  write: (data) => {
+    progress = data;
+    progressStore.save(progress);
+    redrawAfterSync();
+  },
+  merge: progressStore.mergeProgress,
+});
+/** Save progress here, and send it to the other devices soon. */
+function saveProgress() {
+  progressStore.save(progress);
+  sync.soon();
+}
 
 // Earlier days: the home screen has a row of the 7 days before today. Each
 // opens ?day=2026-11-20 (for example), which plays that day's games
@@ -164,7 +184,7 @@ function finishGame(game, result) {
   const firstTime = !isDone(game);
   progress = progressStore.recordFinish(progress, playDay, game);
   if (firstTime) progress = progressStore.recordResult(progress, playDay, game, result, { maxLevel: meta(game).levels });
-  progressStore.save(progress);
+  saveProgress();
   justHopped = progress.totalDays > before;
   const hopped = justHopped;
   updateHome();
@@ -204,7 +224,7 @@ let waitingGift = null;
 
 function keepSticker(sticker) {
   progress = progressStore.addSticker(progress, sticker.id, sticker.tier);
-  progressStore.save(progress);
+  saveProgress();
   waitingGift = null;
 }
 
@@ -369,7 +389,7 @@ for (const name of Object.keys(GAMES)) {
   VIEWS[name] = makeScreen(name, meta(name).title, playingPast ? `${capital(dayName(playDay))}'s game` : '');
 }
 VIEWS.stickers = makeScreen('stickers', 'My Stickers', 'Every game you finish has a gift.');
-VIEWS['grown-ups'] = makeScreen('grown-ups', 'For Grown-Ups', 'Everything here stays on this phone.');
+VIEWS['grown-ups'] = makeScreen('grown-ups', 'For Grown-Ups', 'Everything here stays on this phone, unless you turn on sync.');
 
 // ---------- Half-done games ----------
 
@@ -517,6 +537,7 @@ function drawGrownUps() {
   }
   area.append(list);
 
+  area.append(make('h2', 'gu-heading', 'Sync between devices'), syncSection());
   area.append(make('h2', 'gu-heading', 'Reading voice'), voiceSection());
   area.append(make('h2', 'gu-heading', 'Story Time books'), bookCredits());
 
@@ -525,9 +546,10 @@ function drawGrownUps() {
   ask.hidden = true;
   const startOver = button('plain-button gu-start-over', 'Start over…', () => { ask.hidden = false; startOver.hidden = true; });
   ask.append(
-    make('p', '', 'This clears the lily pads, the stickers, and this page on this phone. It can\'t be undone.'),
+    make('p', '', 'This clears the lily pads, the stickers, and this page on this phone, and turns sync off here. It can\'t be undone.'),
     button('plain-button', 'Cancel', () => { ask.hidden = true; startOver.hidden = false; }),
     button('plain-button gu-reset', 'Yes, start over', () => {
+      sync.turnOff(); // or the next sync would bring it all back
       progressStore.save(progressStore.emptyProgress());
       try { localStorage.removeItem(HALF_DONE_KEY); } catch { /* storage is off */ }
       location.hash = '';
@@ -535,6 +557,98 @@ function drawGrownUps() {
     }),
   );
   area.append(startOver, ask);
+}
+
+// Sync: one code per child. "Turn on sync" makes a new code; the other device
+// types it in. Progress on a device is added to the saved copy, never replaced.
+const SYNC_ABOUT = 'Keep Duck Pond the same on another phone or iPad, and get the progress back if the app is ever deleted. Only progress is sent (days played, levels, stickers), never a name.';
+
+/** "just now", "5 minutes ago", "yesterday at 3:10 PM". */
+function whenText(ms) {
+  const minutes = Math.round((Date.now() - ms) / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${plural(minutes, 'minute')} ago`;
+  const then = new Date(ms);
+  const time = then.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  if (dateKey(then) === today) return `today at ${time}`;
+  return `${then.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })} at ${time}`;
+}
+
+function syncSection() {
+  const box = make('div', 'gu-sync');
+  const status = make('p', 'gu-sync-status');
+  status.setAttribute('aria-live', 'polite');
+
+  function draw() {
+    const code = sync.code();
+    if (!code) {
+      const entry = make('details', 'gu-sync-enter');
+      const field = make('input', 'gu-sync-field');
+      Object.assign(field, { type: 'text', autocomplete: 'off', spellcheck: false, placeholder: 'four words' });
+      field.setAttribute('autocapitalize', 'none');
+      field.setAttribute('autocorrect', 'off');
+      field.setAttribute('aria-label', 'Sync code');
+      const note = make('p', 'gu-voice-steps');
+      note.setAttribute('aria-live', 'polite');
+      const use = button('plain-button', 'Use this code', async () => {
+        const typed = cleanCode(field.value);
+        if (!typed) { note.textContent = 'A sync code is four words, like maple otter cloud river.'; return; }
+        note.textContent = 'Syncing…';
+        const result = await sync.turnOn(typed);
+        if (result === 'offline') note.textContent = 'Saved, but the sync service couldn\'t be reached. It will try again when this device is online.';
+        drawGrownUps();
+      });
+      entry.append(make('summary', 'gu-sync-summary', 'I have a code from another device'),
+        make('p', 'gu-voice-steps', 'The progress on this device is added to it, never replaced.'), field, use, note);
+      box.replaceChildren(
+        make('p', 'gu-sync-about', SYNC_ABOUT),
+        button('plain-button', 'Turn on sync', async () => { await sync.turnOn(); drawGrownUps(); }),
+        entry,
+      );
+      return;
+    }
+    const shown = make('p', 'gu-sync-code', code.replaceAll('-', ' '));
+    const copy = button('plain-button', 'Copy the code', () => {
+      navigator.clipboard?.writeText(code.replaceAll('-', ' ')).then(() => { copy.textContent = 'Copied ✓'; }, () => {});
+    });
+    const off = make('div', 'gu-confirm');
+    off.hidden = true;
+    const offButton = button('plain-button', 'Turn off sync here…', () => { off.hidden = false; offButton.hidden = true; });
+    off.append(
+      make('p', '', 'The progress on this phone stays, and so does the copy for your other devices. You can turn it on again with the same code.'),
+      button('plain-button', 'Cancel', () => { off.hidden = true; offButton.hidden = false; }),
+      button('plain-button', 'Turn off', () => { sync.turnOff(); drawGrownUps(); }),
+    );
+    const row = make('div', 'gu-sync-buttons');
+    row.append(copy, button('plain-button', 'Sync now', () => sync.syncNow()));
+    box.replaceChildren(
+      make('p', 'gu-sync-about', 'Sync is on. This child\'s code:'),
+      shown,
+      make('p', 'gu-voice-steps', 'On the other device, open For Grown-Ups, then "I have a code from another device", and type these four words. Keep them in a note: they are the key to this progress.'),
+      status, row, offButton, off,
+    );
+    drawStatus();
+  }
+
+  function drawStatus() {
+    const state = sync.state();
+    const last = sync.lastSynced();
+    status.textContent = state === 'syncing' ? 'Syncing…'
+      : state === 'offline' ? 'Couldn\'t reach the sync service. It tries again when this device is online.'
+      : last ? `✓ Synced ${whenText(last)}` : 'Not synced yet.';
+  }
+
+  const stop = sync.onChange(() => { if (!box.isConnected) stop(); else if (sync.code()) drawStatus(); });
+  draw();
+  return box;
+}
+
+/** Progress came in from another device: draw what's showing again (not a game: it picks it up when it finishes). */
+function redrawAfterSync() {
+  const current = location.hash.slice(1);
+  if (current === '') updateHome();
+  if (current === 'stickers') drawStickers();
+  if (current === 'grown-ups' && !document.activeElement?.matches?.('input')) drawGrownUps();
 }
 
 // Reading voice: which of the device's own voices reads the games aloud,
@@ -691,6 +805,11 @@ function show() {
 window.addEventListener('hashchange', show);
 unlockVoice();
 show();
+
+// Sync when the app opens, when it comes back on screen, and when the connection returns.
+sync.syncNow();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync.syncNow(); });
+window.addEventListener('online', () => sync.syncNow());
 
 // With no voice on the phone the app would be silent, so say why (to a grown-up).
 voiceMissing().then((missing) => { document.getElementById('no-voice').hidden = !missing; });
